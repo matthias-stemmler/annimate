@@ -4,10 +4,6 @@ on:
   - workflow_call
   - workflow_dispatch
 
-env:
-  # renovate: datasource=npm versioning=semver-coerced depName=corepack
-  VERSION_COREPACK: 0.36.0
-
 jobs:
   fmt-check:
     name: Format check
@@ -20,19 +16,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Install a specific version of corepack to make sure we have the latest signing keys
-      - name: Install corepack
-        run: npm install --global --force corepack@${{ env.VERSION_COREPACK }}
-
-      - name: Enable corepack
-        run: corepack enable
-
-      - name: Set up node
-        uses: actions/setup-node@v7
+      - name: Set up mise
+        uses: jdx/mise-action@v5
         with:
-          cache: pnpm
-          cache-dependency-path: annimate_desktop/pnpm-lock.yaml
-          node-version-file: annimate_desktop/.nvmrc
+          working_directory: annimate_desktop
 
       - name: Install
         run: pnpm install
