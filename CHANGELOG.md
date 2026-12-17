@@ -2,6 +2,10 @@
 
 ## [Unreleased] - (release date)
 
+### Fixed
+
+- Excel exports no longer fail when multiple columns have the same header, e.g. when the same column was added twice. Such columns now get headers numbered with `[1]`, `[2]`, etc., in both Excel and CSV exports.
+
 ## [1.9.1] - 2026-09-28
 
 ### Fixed

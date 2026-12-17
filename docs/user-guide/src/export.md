@@ -87,6 +87,8 @@ When the export is finished, you will see a notification with shortcuts to open 
 
 ### Working With Exported Data
 
+The first row of the exported table contains a header for each column. If multiple columns would get the same header, e.g. because the same column was added twice, all headers belonging to these columns are numbered. For example, two "Match in context" columns with the same settings produce the headers `Left context (tokens) [1]`, `Match (tokens) [1]` and `Right context (tokens) [1]` for the first and the same with `[2]` for the second.
+
 #### CSV Files
 
 The `.csv` files produced by Annimate are human-readable and can be opened with any text editor. In case you want to import them into a spreadsheet tool, make sure to use the following configuration for the tool (naming may vary depending on the tool):

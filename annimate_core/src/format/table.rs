@@ -94,108 +94,123 @@ where
 
     error::cancel_if(&cancel_requested)?;
 
-    out.write_record(columns.iter().flat_map(|c| match c {
-        TableExportColumn::Number => vec!["Number".into()],
-        TableExportColumn::Data(ExportData::Value(ExportDataValue::CorpusAnno { anno_key })) => {
-            vec![format!("Corpus {}", node_anno_key_format.display(anno_key))]
-        }
-        TableExportColumn::Data(ExportData::Value(ExportDataValue::DocumentAnno { anno_key })) => {
-            if anno::is_doc_anno_key(anno_key) {
-                vec!["Document".into()]
-            } else {
-                vec![format!(
-                    "Document {}",
-                    node_anno_key_format.display(anno_key)
-                )]
-            }
-        }
-        TableExportColumn::Data(ExportData::Value(ExportDataValue::MatchNodeAnno {
-            anno_key,
-            index,
-        })) => {
-            vec![format!(
-                "{} {}",
-                format_query_nodes(
-                    query_nodes
-                        .get(*index)
-                        .expect("query node index should be valid"),
-                ),
-                node_anno_key_format.display(anno_key),
-            )]
-        }
-        TableExportColumn::Data(ExportData::Value(ExportDataValue::EdgeAnno {
-            edge_type,
-            anno_key,
-            source_node_index,
-            target_node_index,
-        })) => {
-            vec![format!(
-                "{} {} {} {}",
-                format_query_nodes(
-                    query_nodes
-                        .get(*source_node_index)
-                        .expect("query node index should be valid"),
-                ),
-                edge_type.operator(),
-                format_query_nodes(
-                    query_nodes
-                        .get(*target_node_index)
-                        .expect("query node index should be valid"),
-                ),
-                edge_anno_key_format(edge_type)
-                    .expect("edge type should be valid")
-                    .display(anno_key),
-            )]
-        }
-        TableExportColumn::Data(ExportData::Value(ExportDataValue::QueryNodeProperty {
-            query_node_property_key,
-            match_node_index,
-        })) => {
-            vec![format!(
-                "{} {}",
-                format_query_nodes(
-                    query_nodes
-                        .get(*match_node_index)
-                        .expect("query node index should be valid"),
-                ),
-                match query_node_property_key {
-                    QueryNodePropertyKey::Fragment => "query fragment",
-                    QueryNodePropertyKey::Variable => "query variable",
-                },
-            )]
-        }
-        TableExportColumn::Data(ExportData::Text(text)) => {
-            let max_match_parts = *max_match_parts_by_text.get(text).unwrap_or(&0);
-            let column_types = ColumnTypes::new(max_match_parts, query_nodes.len(), text);
+    out.write_record({
+        let mut headers = columns
+            .iter()
+            .map(|c| match c {
+                TableExportColumn::Number => vec!["Number".into()],
+                TableExportColumn::Data(ExportData::Value(ExportDataValue::CorpusAnno {
+                    anno_key,
+                })) => {
+                    vec![format!("Corpus {}", node_anno_key_format.display(anno_key))]
+                }
+                TableExportColumn::Data(ExportData::Value(ExportDataValue::DocumentAnno {
+                    anno_key,
+                })) => {
+                    if anno::is_doc_anno_key(anno_key) {
+                        vec!["Document".into()]
+                    } else {
+                        vec![format!(
+                            "Document {}",
+                            node_anno_key_format.display(anno_key)
+                        )]
+                    }
+                }
+                TableExportColumn::Data(ExportData::Value(ExportDataValue::MatchNodeAnno {
+                    anno_key,
+                    index,
+                })) => {
+                    vec![format!(
+                        "{} {}",
+                        format_query_nodes(
+                            query_nodes
+                                .get(*index)
+                                .expect("query node index should be valid"),
+                        ),
+                        node_anno_key_format.display(anno_key),
+                    )]
+                }
+                TableExportColumn::Data(ExportData::Value(ExportDataValue::EdgeAnno {
+                    edge_type,
+                    anno_key,
+                    source_node_index,
+                    target_node_index,
+                })) => {
+                    vec![format!(
+                        "{} {} {} {}",
+                        format_query_nodes(
+                            query_nodes
+                                .get(*source_node_index)
+                                .expect("query node index should be valid"),
+                        ),
+                        edge_type.operator(),
+                        format_query_nodes(
+                            query_nodes
+                                .get(*target_node_index)
+                                .expect("query node index should be valid"),
+                        ),
+                        edge_anno_key_format(edge_type)
+                            .expect("edge type should be valid")
+                            .display(anno_key),
+                    )]
+                }
+                TableExportColumn::Data(ExportData::Value(
+                    ExportDataValue::QueryNodeProperty {
+                        query_node_property_key,
+                        match_node_index,
+                    },
+                )) => {
+                    vec![format!(
+                        "{} {}",
+                        format_query_nodes(
+                            query_nodes
+                                .get(*match_node_index)
+                                .expect("query node index should be valid"),
+                        ),
+                        match query_node_property_key {
+                            QueryNodePropertyKey::Fragment => "query fragment",
+                            QueryNodePropertyKey::Variable => "query variable",
+                        },
+                    )]
+                }
+                TableExportColumn::Data(ExportData::Text(text)) => {
+                    let max_match_parts = *max_match_parts_by_text.get(text).unwrap_or(&0);
+                    let column_types = ColumnTypes::new(max_match_parts, query_nodes.len(), text);
 
-            column_types
-                .into_iter()
-                .map(|c| {
-                    format!(
-                        "{}{} ({})",
-                        match c {
-                            (Match, _) if max_match_parts <= 1 => "Match".into(),
-                            (Match, i) => format!("Match {}", i + 1),
-                            (Context, 0) if max_match_parts == 0 => "Context".into(),
-                            (Context, 0)
-                                if max_match_parts == 1 && column_types.has_left_context() =>
-                            {
-                                "Left context".into()
-                            }
-                            (Context, _) if max_match_parts == 1 => "Right context".into(),
-                            (Context, i) => format!("Context {}", i + 1),
-                        },
-                        match &text.anno_key {
-                            AnnoKeyOrDefault::AnnoKey(anno_key) =>
-                                format!(" {}", node_anno_key_format.display(anno_key)),
-                            AnnoKeyOrDefault::Default => "".into(),
-                        },
-                        text.segmentation.as_deref().unwrap_or("tokens")
-                    )
-                })
-                .collect()
-        }
-    }))?;
+                    column_types
+                        .into_iter()
+                        .map(|c| {
+                            format!(
+                                "{}{} ({})",
+                                match c {
+                                    (Match, _) if max_match_parts <= 1 => "Match".into(),
+                                    (Match, i) => format!("Match {}", i + 1),
+                                    (Context, 0) if max_match_parts == 0 => "Context".into(),
+                                    (Context, 0)
+                                        if max_match_parts == 1
+                                            && column_types.has_left_context() =>
+                                    {
+                                        "Left context".into()
+                                    }
+                                    (Context, _) if max_match_parts == 1 => "Right context".into(),
+                                    (Context, i) => format!("Context {}", i + 1),
+                                },
+                                match &text.anno_key {
+                                    AnnoKeyOrDefault::AnnoKey(anno_key) =>
+                                        format!(" {}", node_anno_key_format.display(anno_key)),
+                                    AnnoKeyOrDefault::Default => "".into(),
+                                },
+                                text.segmentation.as_deref().unwrap_or("tokens")
+                            )
+                        })
+                        .collect()
+                }
+            })
+            .collect_vec();
+
+        make_headers_unique(&mut headers);
+        headers.into_iter().flatten()
+    })?;
 
     for (i, Match { values, texts }) in matches.into_iter().enumerate() {
         error::cancel_if(&cancel_requested)?;
@@ -217,6 +232,39 @@ where
     out.flush()?;
 
     Ok(())
+}
+
+/// Makes headers unique ignoring case,
+/// since XLSX rejects duplicate table headers and CSV readers such as pandas rename them.
+///
+/// `items` contains the headers of each [`TableExportColumn`], possibly multiple for text.
+/// If a header of an item also occurs in another item,
+/// all headers of the item get a marker ` [n]`, numbering such items in order.
+fn make_headers_unique(items: &mut [Vec<String>]) {
+    let lowercase_items: Vec<Vec<String>> = items
+        .iter()
+        .map(|headers| headers.iter().map(|h| h.to_lowercase()).collect())
+        .collect();
+
+    let mut count_by_header: HashMap<&str, usize> = HashMap::new();
+    for header in lowercase_items.iter().flatten() {
+        *count_by_header.entry(header).or_insert(0) += 1;
+    }
+
+    let is_clashing = |headers: &[String]| headers.iter().any(|h| count_by_header[h.as_str()] > 1);
+
+    let mut n = 0;
+    for (headers, lowercase_headers) in items.iter_mut().zip(&lowercase_items) {
+        if !is_clashing(lowercase_headers) {
+            continue;
+        }
+
+        n += 1;
+        let marker = format!(" [{n}]");
+        for header in headers {
+            header.push_str(&marker);
+        }
+    }
 }
 
 fn format_query_nodes(query_nodes: &[QueryNode]) -> impl Display {
@@ -417,6 +465,7 @@ mod tests {
     use super::{
         AnnimateError, AnnoKeyFormats, AnnoKeyOrDefault, ExportData, ExportDataText,
         ExportDataValue, Match, TableExportColumn, TableWriter, TextPart, export,
+        make_headers_unique,
     };
     use crate::anno::AnnoKeyFormat;
 
@@ -595,6 +644,136 @@ mod tests {
             ["3"     ,"doc2"     , ""                  , "ghi"             , ""                  , "jkl"             , ""                  ],
             ["4"     ,"doc2"     ,"555 (...) 666"      , "mno"             , "777 (...) 888"     , "pqr"             , "999 (...) 000"     ],
         ]
+    }
+
+    #[test]
+    fn make_headers_unique_empty() {
+        assert_made_unique(&[], &[]);
+    }
+
+    #[test]
+    fn make_headers_unique_no_clash() {
+        assert_made_unique(
+            &[
+                &["Number"],
+                &["Document"],
+                &[
+                    "Left context (tokens)",
+                    "Match (tokens)",
+                    "Right context (tokens)",
+                ],
+            ],
+            &[
+                &["Number"],
+                &["Document"],
+                &[
+                    "Left context (tokens)",
+                    "Match (tokens)",
+                    "Right context (tokens)",
+                ],
+            ],
+        );
+    }
+
+    #[test]
+    fn make_headers_unique_single_header_item_twice() {
+        assert_made_unique(
+            &[&["Number"], &["Document"], &["Number"]],
+            &[&["Number [1]"], &["Document"], &["Number [2]"]],
+        );
+    }
+
+    #[test]
+    fn make_headers_unique_same_item_twice() {
+        assert_made_unique(
+            &[
+                &["Number"],
+                &[
+                    "Left context (tokens)",
+                    "Match (tokens)",
+                    "Right context (tokens)",
+                ],
+                &[
+                    "Left context (tokens)",
+                    "Match (tokens)",
+                    "Right context (tokens)",
+                ],
+            ],
+            &[
+                &["Number"],
+                &[
+                    "Left context (tokens) [1]",
+                    "Match (tokens) [1]",
+                    "Right context (tokens) [1]",
+                ],
+                &[
+                    "Left context (tokens) [2]",
+                    "Match (tokens) [2]",
+                    "Right context (tokens) [2]",
+                ],
+            ],
+        );
+    }
+
+    #[test]
+    fn make_headers_unique_partial_overlap() {
+        assert_made_unique(
+            &[
+                &["Match (tokens)"],
+                &[
+                    "Left context (tokens)",
+                    "Match (tokens)",
+                    "Right context (tokens)",
+                ],
+            ],
+            &[
+                &["Match (tokens) [1]"],
+                &[
+                    "Left context (tokens) [2]",
+                    "Match (tokens) [2]",
+                    "Right context (tokens) [2]",
+                ],
+            ],
+        );
+    }
+
+    #[test]
+    fn make_headers_unique_single_counter_for_independent_clashes() {
+        assert_made_unique(
+            &[
+                &["Match (tokens)"],
+                &["#1 pos"],
+                &["Match (tokens)"],
+                &["#1 pos"],
+                &["Document"],
+            ],
+            &[
+                &["Match (tokens) [1]"],
+                &["#1 pos [2]"],
+                &["Match (tokens) [3]"],
+                &["#1 pos [4]"],
+                &["Document"],
+            ],
+        );
+    }
+
+    #[test]
+    fn make_headers_unique_ignores_case() {
+        assert_made_unique(
+            &[&["#1 pos"], &["#1 POS"]],
+            &[&["#1 pos [1]"], &["#1 POS [2]"]],
+        );
+    }
+
+    fn assert_made_unique(items: &[&[&str]], expected: &[&[&str]]) {
+        let mut items: Vec<Vec<String>> = items
+            .iter()
+            .map(|headers| headers.iter().map(|h| h.to_string()).collect())
+            .collect();
+
+        make_headers_unique(&mut items);
+
+        assert_eq!(items, expected);
     }
 
     #[derive(Default)]

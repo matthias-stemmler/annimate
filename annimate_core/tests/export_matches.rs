@@ -5,7 +5,7 @@ use std::{assert_matches, fs};
 use annimate_core::{
     AnnimateError, AnnoKey, AnnoKeyOrDefault, CsvExportConfig, EdgeType, ExportConfig, ExportData,
     ExportDataText, ExportDataValue, ExportFormat, ExportStatusEvent, ExportableEdgeComponentType,
-    QueryLanguage, QueryNodePropertyKey, Storage, TableExportColumn,
+    QueryLanguage, QueryNodePropertyKey, Storage, TableExportColumn, XlsxExportConfig,
 };
 use itertools::Itertools;
 use serde::Serialize;
@@ -57,8 +57,11 @@ macro_rules! export_matches_test {
                 let storage = Storage::from_db_dir(db_dir).unwrap();
 
                 fs::create_dir_all(Path::new(OUTPUT_DIR)).unwrap();
-                let output_file = Path::new(OUTPUT_DIR).join(concat!(stringify!($name), ".csv"));
-                let _ = fs::remove_file(&output_file);
+                let csv_output_file = Path::new(OUTPUT_DIR).join(concat!(stringify!($name), ".csv"));
+                let _ = fs::remove_file(&csv_output_file);
+
+                let xlsx_output_file = Path::new(OUTPUT_DIR).join(concat!(stringify!($name), ".xlsx"));
+                let _ = fs::remove_file(&xlsx_output_file);
 
                 storage
                     .import_corpora(
@@ -72,28 +75,30 @@ macro_rules! export_matches_test {
                     )
                     .unwrap();
 
-                storage
-                    .export_matches(
-                        ExportConfig {
-                            corpus_names: test_data.corpus_names.into_iter().cloned().map_into().collect_vec(),
-                            aql_query: test_data.aql_query.into(),
-                            query_language: test_data.query_language,
-                            format: ExportFormat::Csv(CsvExportConfig {
-                                columns: test_data
-                                    .export_columns
-                                    .clone()
-                                    .into_iter()
-                                    .map_into()
-                                    .collect(),
-                            }),
-                        },
-                        &output_file,
-                        |_| (),
-                        || false,
-                    )
-                    .unwrap();
+                let export = |format, output_file: &Path| {
+                    storage
+                        .export_matches(
+                            ExportConfig {
+                                corpus_names: test_data.corpus_names.into_iter().cloned().map_into().collect_vec(),
+                                aql_query: test_data.aql_query.into(),
+                                query_language: test_data.query_language,
+                                format,
+                            },
+                            output_file,
+                            |_| (),
+                            || false,
+                        )
+                        .unwrap()
+                };
 
-                let output = fs::read_to_string(output_file).unwrap();
+                let columns = || test_data.export_columns.clone().into_iter().map_into().collect();
+
+                export(ExportFormat::Csv(CsvExportConfig { columns: columns() }), &csv_output_file);
+
+                // Only check that the XLSX export succeeds, without snapshotting its content.
+                export(ExportFormat::Xlsx(XlsxExportConfig { columns: columns() }), &xlsx_output_file);
+
+                let output = fs::read_to_string(csv_output_file).unwrap();
 
                 insta::with_settings!(
                     {
@@ -435,6 +440,37 @@ export_matches_test! {
                 anno_key: Default,
                 left_context: 1,
                 right_context: 1,
+                primary_node_indices: None,
+            })),
+        ],
+    }
+    subtok_clashing_columns: {
+        corpus_paths: ["subtok.demo_relANNIS.zip"],
+        corpus_names: ["subtok.demo"],
+        aql_query: "pos=\"DT\"",
+        query_language: AQL,
+        export_columns: [
+            Number,
+            Number,
+            Data(Text(TestExportDataText {
+                segmentation: None,
+                anno_key: Default,
+                left_context: 1,
+                right_context: 1,
+                primary_node_indices: None,
+            })),
+            Data(Text(TestExportDataText {
+                segmentation: None,
+                anno_key: Default,
+                left_context: 1,
+                right_context: 1,
+                primary_node_indices: None,
+            })),
+            Data(Text(TestExportDataText {
+                segmentation: None,
+                anno_key: Default,
+                left_context: 0,
+                right_context: 0,
                 primary_node_indices: None,
             })),
         ],
