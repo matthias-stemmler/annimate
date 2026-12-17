@@ -7,7 +7,7 @@ on:
 env:
   RUSTFLAGS: --deny warnings
   # renovate: datasource=crate versioning=semver-coerced depName=tauri-driver
-  VERSION_TAURI_DRIVER: 2.1.0
+  VERSION_TAURI_DRIVER: 2.2.0
 
 jobs:
   test:
