@@ -59,4 +59,18 @@ jobs:
           # never calls OutBuffer::around_pos, and zip only uses streaming
           # encoders and decoders, never one-shot calls on the same context.
           # Remove once graphannis updates to zip >=9.0.0.
-          ignore: RUSTSEC-2026-0194,RUSTSEC-2026-0195,RUSTSEC-2026-0253,RUSTSEC-2026-0367,RUSTSEC-2026-0368,RUSTSEC-2026-0369,RUSTSEC-2026-0391,RUSTSEC-2026-0395,RUSTSEC-2026-0396,RUSTSEC-2026-0397,RUSTSEC-2026-0398,RUSTSEC-2026-0399,RUSTSEC-2026-0400,RUSTSEC-2026-0401,RUSTSEC-2026-0402,RUSTSEC-2026-0403,RUSTSEC-2026-0404,RUSTSEC-2026-0405,RUSTSEC-2026-0406,RUSTSEC-2026-0429
+          #
+          # RUSTSEC-2026-0543: chrono is unmaintained. It is only in Cargo.lock
+          # as an optional dependency of serde_with and is never compiled in.
+          # Remove once it drops out of Cargo.lock.
+          #
+          # RUSTSEC-2026-0545 to RUSTSEC-2026-0548: Four more zip advisories,
+          # fixed in >=9.0.0 (>=9.0.5 for 0548). Only reachable via graphannis,
+          # which declares ^8.5.1, so there is nothing to bump to. graphannis
+          # reads entries with by_index(), which rejects encrypted entries
+          # without a password before any AES decryption (0545); never calls
+          # extract() (0546); does not enable the legacy-zip feature, so the
+          # Shrink, Reduce and Implode decoders are not compiled in (0547); and
+          # never uses ZipStreamReader (0548). Remove once graphannis updates
+          # to zip >=9.0.5.
+          ignore: RUSTSEC-2026-0194,RUSTSEC-2026-0195,RUSTSEC-2026-0253,RUSTSEC-2026-0367,RUSTSEC-2026-0368,RUSTSEC-2026-0369,RUSTSEC-2026-0391,RUSTSEC-2026-0395,RUSTSEC-2026-0396,RUSTSEC-2026-0397,RUSTSEC-2026-0398,RUSTSEC-2026-0399,RUSTSEC-2026-0400,RUSTSEC-2026-0401,RUSTSEC-2026-0402,RUSTSEC-2026-0403,RUSTSEC-2026-0404,RUSTSEC-2026-0405,RUSTSEC-2026-0406,RUSTSEC-2026-0429,RUSTSEC-2026-0543,RUSTSEC-2026-0545,RUSTSEC-2026-0546,RUSTSEC-2026-0547,RUSTSEC-2026-0548
