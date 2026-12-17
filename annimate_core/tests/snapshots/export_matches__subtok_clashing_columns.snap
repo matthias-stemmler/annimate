@@ -1,0 +1,38 @@
+---
+source: annimate_core/tests/export_matches.rs
+info:
+  corpus_paths:
+    - subtok.demo_relANNIS.zip
+  corpus_names:
+    - subtok.demo
+  aql_query: "pos=\"DT\""
+  query_language: AQL
+  export_columns:
+    - Number
+    - Number
+    - Data:
+        Text:
+          segmentation: ~
+          anno_key: Default
+          left_context: 1
+          right_context: 1
+          primary_node_indices: ~
+    - Data:
+        Text:
+          segmentation: ~
+          anno_key: Default
+          left_context: 1
+          right_context: 1
+          primary_node_indices: ~
+    - Data:
+        Text:
+          segmentation: ~
+          anno_key: Default
+          left_context: 0
+          right_context: 0
+          primary_node_indices: ~
+---
+Number [1],Number [2],Left context (tokens) [3],Match (tokens) [3],Right context (tokens) [3],Left context (tokens) [4],Match (tokens) [4],Right context (tokens) [4],Match (tokens) [5]
+1,1,,T his,is,,T his,is,T his
+2,2,is,an,example,is,an,example,an
+3,3,of,a,sub-,of,a,sub-,a
