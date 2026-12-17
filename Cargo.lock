@@ -61,7 +61,7 @@ dependencies = [
 
 [[package]]
 name = "annimate_core"
-version = "1.9.1"
+version = "1.9.2"
 dependencies = [
  "cargo_metadata",
  "csv",
@@ -83,7 +83,7 @@ dependencies = [
 
 [[package]]
 name = "annimate_desktop"
-version = "1.9.1"
+version = "1.9.2"
 dependencies = [
  "annimate_core",
  "itertools 0.16.0",
