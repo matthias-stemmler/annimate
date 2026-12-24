@@ -33,7 +33,3 @@ jobs:
   test-pnpm-webdriver:
     name: Test (pnpm, WebDriver)
     uses: ./.github/workflows/test-pnpm-webdriver.yml
-
-  udeps-cargo:
-    name: Unused dependencies (Cargo)
-    uses: ./.github/workflows/udeps-cargo.yml

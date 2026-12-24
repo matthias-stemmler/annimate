@@ -8,7 +8,7 @@ authors = ["Matthias Stemmler <matthias.stemmler@gmail.com>"]
 edition = "2024"
 readme = "README.md"
 repository = "https://github.com/matthias-stemmler/annimate"
-rust-version = "1.100"
+rust-version = "1.101"
 license = "Apache-2.0"
 publish = false
 
@@ -75,6 +75,7 @@ lto = true
 opt-level = "s"
 panic = "abort"
 strip = true
+trim-paths = "object"
 
 [profile.release.package]
 annimate_core.opt-level = 3
