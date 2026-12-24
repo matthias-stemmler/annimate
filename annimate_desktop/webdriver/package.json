@@ -17,7 +17,6 @@
     "@wdio/mocha-framework": "catalog:",
     "@wdio/spec-reporter": "catalog:",
     "@wdio/types": "catalog:",
-    "tsx": "catalog:",
     "typescript": "catalog:"
   }
 }
