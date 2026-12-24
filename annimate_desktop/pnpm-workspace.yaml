@@ -94,20 +94,35 @@ minimumReleaseAge: 1440
 strictDepBuilds: true
 verifyDepsBeforeRun: prompt
 
+audit:
+  ignore:
+    # domutils: CPU exhaustion on deeply nested or crafted documents
+    # - Via: cheerio (WebDriver tests only)
+    # - Safe because: only loaded by `getHTML()`, which our tests do not use
+    # - No override: cheerio breaks with the fixed version (>=4.1.0)
+    # - Remove once: cheerio updates to domutils >=4.1.0
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr
+
+# Security floors for transitive dependencies. Remove an entry once the packages
+# under "Via" accept a fixed version themselves.
 overrides:
-  # GHSA-3g3m-2fjr-6pw4: A glob AbortSignal cancellation bypass advisory,
-  # fixed in >=14.0.2. Only reachable via mocha (through
-  # @wdio/mocha-framework), which requires ^13. Dev-only (WebDriver tests).
-  # Remove once mocha updates to glob >=14.0.2.
-  glob@>=9.0.0 <14.0.2: ^14.0.2
-  # GHSA-g3hv-75wg-m249: A minimatch globparts amplification DoS advisory,
-  # fixed in >=11.0.1. Only reachable via eslint, mocha, glob,
-  # @typescript-eslint/typescript-estree and readdir-glob, which require ^10.
-  # Dev-only (linting, WebDriver tests). Remove once they update to
-  # minimatch >=11.0.1.
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
-  # GHSA-rj75-hqrm-r3gf: A postcss-selector-parser CPU exhaustion advisory,
-  # fixed in >=7.1.6. Only reachable via @tailwindcss/typography, which pins
-  # exactly 6.0.10. The built CSS is byte-identical with 7.x. Remove once
-  # @tailwindcss/typography updates to postcss-selector-parser >=7.1.6.
-  postcss-selector-parser@6.0.10: ^7.1.6
+  # `ignore` patterns bypass the brace expansion limit
+  # - Advisory: GHSA-qxr8-q827-836c
+  # - Via: mocha (WebDriver tests only)
+  glob@>=13.0.0 <14.0.6: ^14.0.6
+
+  # Denial of service, wrong output of `minimatch.escape()`
+  # - Advisories: GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4
+  # - Via: mocha, readdir-glob (WebDriver tests only)
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
+
+  # Denial of service through surrogate pairs
+  # - Advisory: GHSA-wp8c-jm64-5g84
+  # - Via: cheerio (WebDriver tests only)
+  parse5@>=7.0.0 <8.1.1: ^8.1.1
+
+  # CPU exhaustion in selector parsing
+  # - Advisories: GHSA-rj75-hqrm-r3gf, GHSA-67xj-gfww-g738
+  # - Via: @tailwindcss/typography (built CSS is identical with 7.x)
+  postcss-selector-parser@6.0.10: ^7.1.8
