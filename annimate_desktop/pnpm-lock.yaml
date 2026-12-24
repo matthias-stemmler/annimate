@@ -378,9 +378,6 @@ catalogs:
     tailwindcss-animate:
       specifier: ^1.0.7
       version: 1.0.7
-    tsx:
-      specifier: ^4.23.16
-      version: 4.23.16
     typescript:
       specifier: npm:@typescript/typescript6@^6.0.2
       version: 6.0.2
@@ -630,9 +627,6 @@ importers:
       '@wdio/types':
         specifier: 'catalog:'
         version: 10.2.0
-      tsx:
-        specifier: 'catalog:'
-        version: 4.23.16
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
