@@ -67,7 +67,7 @@ thiserror = "2.0.23"
 tokio = "1.55.0"
 toml = "1.2.3"
 toml_edit = "0.25.22"
-zip = "9.9.0"
+zip = "9.10.1"
 
 [profile.release]
 codegen-units = 1
