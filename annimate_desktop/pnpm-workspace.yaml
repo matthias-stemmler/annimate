@@ -85,6 +85,8 @@ catalog:
   vitest: ^5.1.2
   zustand: ^5.1.1
 
+# Deprecated, but Renovate can't read the replacement (`catalog.entries`) yet:
+# https://github.com/renovatebot/renovate/discussions/48746
 catalogPrune: true
 # Keep in sync with minimumReleaseAge in renovate.json
 minimumReleaseAge: 1440
