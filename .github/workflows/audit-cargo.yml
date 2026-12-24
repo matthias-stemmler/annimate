@@ -21,56 +21,26 @@ jobs:
         uses: rustsec/audit-check@v2.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          # RUSTSEC-2026-0194, RUSTSEC-2026-0195: Two quick-xml DoS advisories,
-          # fixed in >=0.41.0. Only reachable via graphannis, which declares
-          # ^0.28, so there is nothing to bump to. Both target a server fed
-          # untrusted XML; here the only XML is corpus files the user chose to
-          # import. Remove once graphannis updates to quick-xml >=0.41.0.
+          # Ignored advisories, in the same order as in the list below.
+          # They are only reachable via graphannis, which does not accept the
+          # fixed versions yet.
           #
-          # RUSTSEC-2026-0253: An lru use-after-free advisory, fixed in >=0.18.2.
-          # Only reachable via graphannis, which declares ^0.17, so there is
-          # nothing to bump to. It needs a key type whose Drop panics while
-          # unwinding is caught; graphannis only uses NodeID and
-          # (NodeID, NodeID) keys, which do not implement Drop at all.
-          # Remove once graphannis updates to lru >=0.18.2.
+          # quick-xml: denial of service through untrusted XML
+          # - Safe because: we only read corpus files chosen by the user
+          # - Remove once: graphannis uses quick-xml >=0.41.0
           #
-          # RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
-          # RUSTSEC-2026-0429: Four zip advisories about symlinks and Unix
-          # permission bits during extraction, fixed in >=9.0.0. Only reachable
-          # via graphannis, which declares ^8.5.1, so there is nothing to bump
-          # to. graphannis never calls extract() but copies entries into plain
-          # files via enclosed_name(), so no symlinks or permissions are
-          # applied. Remove once graphannis updates to zip >=9.0.0.
+          # lru: use-after-free if dropping a key panics
+          # - Safe because: graphannis only uses keys without Drop
+          # - Remove once: graphannis uses lru >=0.18.2
           #
-          # RUSTSEC-2026-0391, RUSTSEC-2026-0398, RUSTSEC-2026-0403: Three
-          # zstd/zstd-safe advisories, fixed in zstd >=0.14.3 and zstd-safe
-          # >=8.2.0. The old versions are only reachable via graphannis through
-          # zip ^8, which declares zstd ^0.13, so there is nothing to bump to.
-          # zip never uses with_context, and enables zstd without default
-          # features, so the seekable and legacy code paths of the other two
-          # are not compiled in. Remove once graphannis updates to zip >=9.0.0.
-          #
-          # RUSTSEC-2026-0395 to RUSTSEC-2026-0397, RUSTSEC-2026-0399 to
-          # RUSTSEC-2026-0402, RUSTSEC-2026-0404 to RUSTSEC-2026-0406: Ten more
-          # zstd-safe unsoundness advisories, fixed in >=8.2.0. Same path as
-          # above, so there is nothing to bump to. zstd-safe 7 is built with
-          # only the std feature, so the experimental, zstdmt, seekable and
-          # zdict_builder code paths of eight of them are not compiled in. zstd
-          # never calls OutBuffer::around_pos, and zip only uses streaming
-          # encoders and decoders, never one-shot calls on the same context.
-          # Remove once graphannis updates to zip >=9.0.0.
-          #
-          # RUSTSEC-2026-0543: chrono is unmaintained. It is only in Cargo.lock
-          # as an optional dependency of serde_with and is never compiled in.
-          # Remove once it drops out of Cargo.lock.
-          #
-          # RUSTSEC-2026-0545 to RUSTSEC-2026-0548: Four more zip advisories,
-          # fixed in >=9.0.0 (>=9.0.5 for 0548). Only reachable via graphannis,
-          # which declares ^8.5.1, so there is nothing to bump to. graphannis
-          # reads entries with by_index(), which rejects encrypted entries
-          # without a password before any AES decryption (0545); never calls
-          # extract() (0546); does not enable the legacy-zip feature, so the
-          # Shrink, Reduce and Implode decoders are not compiled in (0547); and
-          # never uses ZipStreamReader (0548). Remove once graphannis updates
-          # to zip >=9.0.5.
-          ignore: RUSTSEC-2026-0194,RUSTSEC-2026-0195,RUSTSEC-2026-0253,RUSTSEC-2026-0367,RUSTSEC-2026-0368,RUSTSEC-2026-0369,RUSTSEC-2026-0391,RUSTSEC-2026-0395,RUSTSEC-2026-0396,RUSTSEC-2026-0397,RUSTSEC-2026-0398,RUSTSEC-2026-0399,RUSTSEC-2026-0400,RUSTSEC-2026-0401,RUSTSEC-2026-0402,RUSTSEC-2026-0403,RUSTSEC-2026-0404,RUSTSEC-2026-0405,RUSTSEC-2026-0406,RUSTSEC-2026-0429,RUSTSEC-2026-0543,RUSTSEC-2026-0545,RUSTSEC-2026-0546,RUSTSEC-2026-0547,RUSTSEC-2026-0548
+          # zip: extraction, AES, legacy compression, ZipStreamReader
+          # - Safe because: graphannis uses none of these
+          # - Remove once: graphannis uses zip >=9.0.5
+          ignore: >-
+            RUSTSEC-2026-0194, RUSTSEC-2026-0195,
+
+            RUSTSEC-2026-0253,
+
+            RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
+            RUSTSEC-2026-0429, RUSTSEC-2026-0545, RUSTSEC-2026-0546,
+            RUSTSEC-2026-0547, RUSTSEC-2026-0548
