@@ -1,3 +1,8 @@
+/* Widen the content area (mdBook default: 750px). */
+:root {
+    --content-max-width: 1024px;
+}
+
 /* Hide the page-heading entries that mdBook injects into the sidebar at runtime. */
 #mdbook-sidebar .on-this-page {
     display: none;
