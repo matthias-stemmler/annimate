@@ -92,6 +92,14 @@ catalogPrune: true
 minimumReleaseAge: 1440
 
 strictDepBuilds: true
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # Published without provenance, unlike an earlier version
+  # - Via: @types/node 22 (WebDriver tests only)
+  # - Safe because: published together with the official undici release and
+  #   contains only type definitions
+  # - Remove once: no longer in pnpm-lock.yaml
+  - undici-types@6.21.0
 verifyDepsBeforeRun: prompt
 
 audit:
