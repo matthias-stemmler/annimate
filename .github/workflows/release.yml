@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 env:
+  CARGO_TERM_COLOR: always
   RELEASE_CONFIG_FILE: release.json
   RUSTFLAGS: --deny warnings
   # renovate: datasource=crate versioning=semver-coerced depName=cargo-release
@@ -27,7 +28,7 @@ jobs:
     steps:
       - name: Get merged PR
         id: get-merged-pr
-        uses: actions-ecosystem/action-get-merged-pull-request@v1.0.1
+        uses: actions-ecosystem/action-get-merged-pull-request@59afe90821bb0b555082ce8ff1e36b03f91553d9 # v1.0.1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -43,7 +44,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Determine version bump
         id: determine-version-bump
@@ -68,15 +69,15 @@ jobs:
 
       - name: Install stable toolchain
         if: steps.determine-version-bump.outputs.bump != 'none'
-        uses: dtolnay/rust-toolchain@stable
+        run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
 
       - name: Rust cache
         if: steps.determine-version-bump.outputs.bump != 'none'
-        uses: swatinem/rust-cache@v2
+        uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Install cargo-release and parse-changelog
         if: steps.determine-version-bump.outputs.bump != 'none'
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-release@${{ env.VERSION_CARGO_RELEASE }},parse-changelog@${{ env.VERSION_PARSE_CHANGELOG }}
 
@@ -115,7 +116,7 @@ jobs:
 
       - name: Create pull request
         if: steps.determine-version-bump.outputs.bump != 'none'
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           # use PAT instead of GITHUB_TOKEN so created PR can trigger workflows
           # see https://github.com/peter-evans/create-pull-request/issues/48
@@ -152,7 +153,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Tauri dependencies (Linux only)
         if: runner.os == 'Linux'
@@ -163,15 +164,17 @@ jobs:
           libwebkit2gtk-4.1-dev
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.target }}
+        run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
+
+      - name: Add Rust target (macOS only)
+        if: matrix.target != null
+        run: rustup target add ${{ matrix.target }}
 
       - name: Rust cache
-        uses: swatinem/rust-cache@v2
+        uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Set up mise
-        uses: jdx/mise-action@v5
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           working_directory: annimate_desktop
 
@@ -181,7 +184,7 @@ jobs:
 
       - name: Create release
         id: create-release
-        uses: tauri-apps/tauri-action@v1.0.1
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
@@ -205,7 +208,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: eregon/publish-release@v1
+      - uses: eregon/publish-release@01df127f5e9a3c26935118e22e738d95b59d10ce # v1.0.6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:

@@ -4,6 +4,7 @@ on:
   - workflow_dispatch
 
 env:
+  CARGO_TERM_COLOR: always
   RUSTFLAGS: --deny warnings
   TARGET: aarch64-apple-darwin
 
@@ -14,18 +15,16 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ env.TARGET }}
+        run: rustup toolchain install stable --profile minimal --no-self-update --target ${{ env.TARGET }} && rustup default stable
 
       - name: Rust cache
-        uses: swatinem/rust-cache@v2
+        uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Set up mise
-        uses: jdx/mise-action@v5
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           working_directory: annimate_desktop
 
@@ -41,7 +40,7 @@ jobs:
 
       - name: Upload artifact
         id: upload-artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: annimate-macos-${{ github.sha }}
           path: target/${{ env.TARGET }}/release/bundle/macos/Annimate.app.tar.gz

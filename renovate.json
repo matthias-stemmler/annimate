@@ -1,11 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver"],
   "rangeStrategy": "bump",
   "lockFileMaintenance": { "enabled": true },
   "packageRules": [
     {
-      "matchDatasources": ["crate", "npm"],
+      "matchDatasources": ["crate", "github-tags", "npm"],
       "minimumReleaseAge": "1440 minutes",
       "description": "Keep in sync with min-publish-age in .cargo/config.toml and minimumReleaseAge in annimate_desktop/pnpm-workspace.yaml"
     },
@@ -51,6 +51,18 @@
       "extends": ["packages:vite"],
       "groupName": "Vite monorepo",
       "groupSlug": "vite-monorepo"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false,
+      "description": "A release tag of an action that moves to a different commit is suspicious, so only update to new versions"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "GitHub Actions non-major",
+      "groupSlug": "github-actions-non-major"
     },
     {
       "matchDatasources": ["github-runners"],
