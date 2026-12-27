@@ -73,7 +73,9 @@ export const QueryInput: FC = () => {
       <div className="relative grow">
         <Textarea
           className={cn(
-            'focus:bg-background dark:focus:bg-background h-full resize-none pr-9 font-mono',
+            // WebKit measures the placeholder too wide when text scaling is enabled,
+            // which would lead to a horizontal scrollbar
+            'focus:bg-background dark:focus:bg-background h-full resize-none overflow-x-hidden pr-9 font-mono',
             {
               'bg-red-50 dark:bg-red-950': isInvalid,
             },
