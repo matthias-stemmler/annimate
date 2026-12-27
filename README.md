@@ -58,7 +58,7 @@ See [CHANGELOG.md](CHANGELOG.md)
 
 ## License
 
-Licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE) or https://www.apache.org/licenses/LICENSE-2.0)
+Annimate is licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE) or https://www.apache.org/licenses/LICENSE-2.0). This does not apply to the posters linked above or to third-party material included in this repository, which are subject to their own terms.
 
 [1]: https://github.com/matthias-stemmler/annimate/releases/download/v1.9.2/Annimate_1.9.2_x64-setup.exe
 [2]: https://github.com/matthias-stemmler/annimate/releases/download/v1.9.2/Annimate_1.9.2_amd64.AppImage

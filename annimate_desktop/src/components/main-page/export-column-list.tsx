@@ -40,7 +40,7 @@ import {
   useUpdateExportColumn,
 } from '@/lib/store';
 import { cn } from '@/lib/utils';
-import { GripVertical, Plus, Trash2 } from 'lucide-react';
+import { GripVertical, Plus, Trash } from 'lucide-react';
 import { FC, PropsWithChildren, useEffect, useRef } from 'react';
 
 const COLUMN_TYPE_TO_NAME: Record<ExportColumnType, string> = {
@@ -299,7 +299,7 @@ const ExportColumnListItem: FC<ExportColumnListItemProps> = ({
                 size="icon"
                 variant="ghost"
               >
-                <Trash2 className="size-4" />
+                <Trash className="size-4" />
               </Button>
             </TooltipTrigger>
 

@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/tooltip';
 import { useToast } from '@/components/ui/use-toast';
 import { useDeleteCorpus } from '@/lib/store';
-import { Trash2 } from 'lucide-react';
+import { Trash } from 'lucide-react';
 import { FC } from 'react';
 
 export type AllCorporaListProps = {
@@ -53,7 +53,7 @@ export const AllCorporaList: FC<AllCorporaListProps> = ({ corpusNames }) => {
                           className="text-destructive hover:text-destructive"
                           variant="ghost"
                         >
-                          <Trash2 />
+                          <Trash />
                         </Button>
                       </DialogTrigger>
                     </TooltipTrigger>
