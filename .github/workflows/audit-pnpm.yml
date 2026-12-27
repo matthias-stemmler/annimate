@@ -8,6 +8,9 @@ on:
     - cron: "0 0 * * SAT"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   audit:
     name: Audit

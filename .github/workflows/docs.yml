@@ -9,6 +9,9 @@ on:
       - 'pages/**'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   RUSTFLAGS: --deny warnings
   # renovate: datasource=crate versioning=semver-coerced depName=mdbook
@@ -18,6 +21,9 @@ jobs:
   build-user-guide:
     name: Build User Guide
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
 
     steps:
       - name: Checkout
