@@ -7,6 +7,9 @@ on:
       - hotfix/**
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   CARGO_TERM_COLOR: always
   RELEASE_CONFIG_FILE: release.json
@@ -24,6 +27,8 @@ jobs:
   find-release:
     name: Find release
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
 
     steps:
       - name: Get merged PR
@@ -206,6 +211,8 @@ jobs:
       - create-release
     if: needs.find-release.outputs.is-release == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - uses: eregon/publish-release@01df127f5e9a3c26935118e22e738d95b59d10ce # v1.0.6
