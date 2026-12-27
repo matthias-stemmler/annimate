@@ -18,7 +18,7 @@ import {
   useRenameCorpusSet,
 } from '@/lib/store';
 import { cn } from '@/lib/utils';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Trash } from 'lucide-react';
 import { FC, PropsWithChildren } from 'react';
 
 export type CorpusSetListProps = {
@@ -258,7 +258,7 @@ const DeleteCorpusSetTrigger: FC<DeleteCorpusSetTriggerProps> = ({
               className="text-destructive hover:text-destructive"
               variant="ghost"
             >
-              <Trash2 />
+              <Trash />
             </Button>
           </DialogTrigger>
         </TooltipTrigger>

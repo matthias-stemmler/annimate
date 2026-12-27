@@ -60,7 +60,7 @@ While you can add corpora to sets directly when they are imported, it is also po
 
 On the left-hand side, you can either select "All corpora" or a specific corpus set:
 
-- When "All corpora" is selected, the right-hand side shows a list of all corpora. Here you can delete an individual corpus by clicking on the corresponding ![Trash](img/trash-2.svg) button and then clicking on "Delete" in the following dialog. The corpus will be deleted and removed from all sets.
+- When "All corpora" is selected, the right-hand side shows a list of all corpora. Here you can delete an individual corpus by clicking on the corresponding ![Trash](img/trash.svg) button and then clicking on "Delete" in the following dialog. The corpus will be deleted and removed from all sets.
   ![Screenshot showing "Delete corpus" button](img/manage-delete-corpus.png)
 - When a specific corpus set is selected, the right-hand side shows a list of all corpora with checkboxes, where the corpora belonging to the selected set are checked. Check or uncheck a corpus in order to add or remove it from the selected set, respectively.
   ![Screenshot showing "Add corpus to set" button](img/manage-add-corpus-to-set.png)
@@ -70,7 +70,7 @@ In order to create a new corpus set, click on the "Add corpus set" button, enter
 Then check all corpora that you want to add to the set:
 ![Screenshot showing "Remove corpus from set" button](img/manage-remove-corpus-from-set.png)
 
-You can also rename a set by clicking on the corresponding ![Pencil](img/pencil.svg) button or delete it by clicking on the corresponding ![Trash](img/trash-2.svg) button. When deleting a set, you can choose whether to only delete the set itself (keeping the corpora available under "All corpora" and in other sets they may be a part of), or to also delete all corpora of the set:
+You can also rename a set by clicking on the corresponding ![Pencil](img/pencil.svg) button or delete it by clicking on the corresponding ![Trash](img/trash.svg) button. When deleting a set, you can choose whether to only delete the set itself (keeping the corpora available under "All corpora" and in other sets they may be a part of), or to also delete all corpora of the set:
 ![Screenshot showing "Delete corpus set" dialog](img/manage-delete-corpus-set.png)
 
 Click on the ![Left arrow](img/arrow-left.svg) button to go back to the Annimate main screen.

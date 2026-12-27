@@ -42,7 +42,7 @@ The right-hand side of the Annimate main screen shows a list of all columns that
 
 By default, there are two entries, one of type "Number" and one of type "Match in context". You can manipulate this list in the following ways:
 
-- Click on the ![Trash](img/trash-2.svg) button of an entry to remove it.
+- Click on the ![Trash](img/trash.svg) button of an entry to remove it.
 - Click on the ![Grip](img/grip-vertical.svg) button of an entry and then drag it up or down to reorder the entries.
 - Click on the "Add column" button and select a column type to add a new entry:
   ![Screenshot showing "Add column" menu](img/export-add-column.png)
