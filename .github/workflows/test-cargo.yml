@@ -5,6 +5,7 @@ on:
   - workflow_dispatch
 
 env:
+  CARGO_TERM_COLOR: always
   RUSTFLAGS: --deny warnings
 
 jobs:
@@ -19,7 +20,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Tauri dependencies (Linux only)
         if: runner.os == 'Linux'
@@ -34,10 +35,10 @@ jobs:
         run: mkdir annimate_desktop/dist
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
 
       - name: Rust cache
-        uses: swatinem/rust-cache@v2
+        uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Run tests
         run: cargo test --locked --all-features
@@ -50,7 +51,7 @@ jobs:
       - name: Upload crash reports (macOS only)
         # Helps to find the cause of sporadic SIGBUS crashes
         if: failure() && runner.os == 'macOS'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macos-crash-reports
           path: ~/Library/Logs/DiagnosticReports/*.ips
