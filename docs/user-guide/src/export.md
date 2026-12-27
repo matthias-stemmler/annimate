@@ -94,6 +94,7 @@ The first row of the exported table contains a header for each column. If multip
 The `.csv` files produced by Annimate are human-readable and can be opened with any text editor. In case you want to import them into a spreadsheet tool, make sure to use the following configuration for the tool (naming may vary depending on the tool):
 
 - **Delimiter**: Comma
+- **Encoding**: UTF-8
 - **Includes header row**: Yes
 
 In order to import a CSV file into Microsoft Excel, follow the steps in the [Excel documentation](https://support.microsoft.com/en-US/Excel/get-started/import-or-export-text-txt-or-csv-files). We recommend the approach documented under "Import a text file by connecting to it" (not "Import a text file by opening it in Excel") since it gives you more control over how Excel interprets the data.

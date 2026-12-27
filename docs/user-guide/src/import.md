@@ -76,6 +76,20 @@ You can also rename a set by clicking on the corresponding ![Pencil](img/pencil.
 Click on the ![Left arrow](img/arrow-left.svg) button to go back to the Annimate main screen.
 ![Screenshot showing "Back" button on "Manage corpora" screen](img/manage-back.png)
 
+### Locating the Data Folder
+
+When you import a corpus, Annimate stores a copy of the corpus data in its _data folder_. This means that you can delete the original files after the import if you don't need them anymore.
+
+The location of the data folder depends on your operating system:
+
+- **Windows**: `%APPDATA%\com.github.matthias-stemmler.annimate\data`
+- **Linux**: `~/.local/share/com.github.matthias-stemmler.annimate/data`
+- **macOS**: `~/Library/Application Support/com.github.matthias-stemmler.annimate/data`
+
+In order to open it in your system's File Explorer, click on "Data folder" at the bottom of the "Manage corpora" screen.
+
+> **Note:** In order to delete individual corpora, always use the "Manage corpora" screen as described above instead of deleting files from the data folder. You should only delete the data folder as a whole, and only after uninstalling Annimate.
+
 ## What's Next?
 
 After you have successfully imported your corpus data, you can proceed with [Exporting Query Results](export.md).

@@ -150,6 +150,26 @@ In case Annimate is installed in a folder that requires administrator permission
 
 ![Screenshot of macOS automatic update](img/macos-update.png)
 
+## Privacy
+
+Annimate works entirely on your local system. In particular, your corpora, queries and exported data are _not_ sent anywhere.
+
+The only time Annimate connects to the internet on its own is when it checks for updates on startup, and when it downloads an update that you chose to apply. In both cases, it connects to GitHub, which means that GitHub gets to know your IP address (see the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
+
+## Uninstalling
+
+The exact procedure for uninstalling Annimate depends on how you installed it:
+
+- **Windows**: Uninstall Annimate through the Windows settings like any other application. If you also want to delete your imported corpora, check "Delete the application data" in the uninstallation wizard.
+- **Linux (AppImage)**: Since there is no dedicated installation step, there is nothing to uninstall. If you don't need Annimate anymore, you can just delete the `.AppImage` file.
+- **Linux (Debian package)**: Run the following command:
+  ```shell
+  sudo dpkg -r annimate
+  ```
+- **macOS**: Delete the `Annimate` Application Bundle from the folder you moved it to during the installation.
+
+> **Note:** Except when choosing to delete the application data on Windows, your imported corpora are _not_ deleted when you uninstall Annimate. If you don't need them anymore, delete the data folder as described in [Importing Corpus Data](import.md#locating-the-data-folder).
+
 ## Obtaining Older Versions
 
 For reference, you can find the most recent and all previous releases of Annimate on the [Releases](https://github.com/matthias-stemmler/annimate/releases) page on GitHub.
