@@ -9,17 +9,12 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     resolve: {
-      // Array form makes `mergeConfig` put this before the base config's `@` alias
-      // (two object forms would be spread into one object with `@` first)
-      alias: [
-        {
-          find: '@/lib/api',
-          replacement: path.resolve(
-            import.meta.dirname,
-            './src/lib/__mocks__/api.ts',
-          ),
-        },
-      ],
+      alias: {
+        '@/lib/api': path.resolve(
+          import.meta.dirname,
+          './src/lib/__mocks__/api.ts',
+        ),
+      },
     },
   }),
 );
