@@ -3,6 +3,7 @@
 Where Annimate keeps the notices and licenses of the third-party code it contains:
 
 - **In the app:** "Help" → "Third-party licenses" shows the contents of [`notices.json`](notices.json), see below
+- **In some downloads and the user guide:** see [Outside the app](#outside-the-app)
 
 ## `notices.json`
 
@@ -106,3 +107,11 @@ The current entries, in the order of the file. Each name links to where the text
 | [mimalloc](https://github.com/microsoft/mimalloc/blob/HEAD/LICENSE) | none in the crate |
 | [minisign-verify](https://github.com/jedisct1/rust-minisign-verify/blob/HEAD/LICENSE) | cargo-about doesn't recognize it |
 | [webview2-com and related crates](https://github.com/wravery/webview2-rs/blob/HEAD/LICENSE) | none in the crates |
+
+## Outside the app
+
+### Debian package
+
+- The package uses the libraries of the system, so it has no notices for them.
+- [`copyright`](../src-tauri/bundle/linux/copyright) is installed as `/usr/share/doc/annimate/copyright`. It has Annimate's own license and points to the "Help" menu for the rest.
+- The Tauri CLI adds a prebuilt GStreamer plugin to the package. Annimate doesn't use it, but Tauri can't leave it out. It has an entry in `manual.json`; the Rust crates compiled into it are not listed.

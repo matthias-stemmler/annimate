@@ -6,6 +6,7 @@ Comment={{comment}}
 Exec={{exec}}
 StartupWMClass={{exec}}
 Icon={{icon}}
+Keywords=ANNIS;AQL;Corpus;Export;Linguistics;
 Name={{name}}
 Terminal=false
 Type=Application

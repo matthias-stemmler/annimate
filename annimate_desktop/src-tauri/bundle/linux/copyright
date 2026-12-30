@@ -1,0 +1,29 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Annimate
+Upstream-Contact: https://github.com/matthias-stemmler/annimate/issues
+Source: https://github.com/matthias-stemmler/annimate
+Comment:
+ Annimate contains third-party software, which is subject to its own terms.
+ To see its copyright notices and license texts, select "Third-party licenses"
+ from the "Help" menu of Annimate. They are generated from the files in
+ https://github.com/matthias-stemmler/annimate/tree/main/annimate_desktop/third-party-notices
+
+Files: *
+Copyright: 2023 Matthias Stemmler
+License: Apache-2.0
+
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ .
+     https://www.apache.org/licenses/LICENSE-2.0
+ .
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+ .
+ On Debian systems, the complete text of the Apache License, Version 2.0
+ can be found in "/usr/share/common-licenses/Apache-2.0".

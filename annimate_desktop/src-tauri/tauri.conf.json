@@ -43,11 +43,14 @@
       "deb": {
         "desktopTemplate": "bundle/linux/Annimate.desktop",
         "files": {
+          "/usr/share/doc/annimate/copyright": "bundle/linux/copyright",
+          "/usr/share/lintian/overrides/annimate": "bundle/linux/lintian-overrides",
           "/usr/share/metainfo/io.github.matthias_stemmler.annimate.metainfo.xml": "bundle/linux/io.github.matthias_stemmler.annimate.metainfo.xml"
         },
         "section": "science"
       }
     },
+    "longDescription": "Annimate (for ANNIS Match Exporter) is a tool for the convenient export of\nquery results (matches) from the ANNIS system for linguistic corpora.\n\nIt is meant as a supplement to the ANNIS web interface and focuses on file\nexport (as opposed to visualization) of the results of an ANNIS query.",
     "publisher": "Matthias Stemmler",
     "shortDescription": "Your Friendly ANNIS Match Exporter",
     "targets": ["app", "appimage", "deb", "nsis"],
