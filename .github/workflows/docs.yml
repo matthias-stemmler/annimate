@@ -48,13 +48,16 @@ jobs:
         run: mdbook build docs/user-guide
 
       # Not on push, so that a site that is down doesn't block the deployment
-      # Excluded: a site that rejects automated requests and a download whose
-      # server is often down
+      # Excluded:
+      # - our own downloads, which don't exist yet in a release PR
+      # - a site that rejects automated requests
+      # - a download whose server is often down
       # --no-ignore is needed because pages/user-guide is in .gitignore
       - name: Check links
         if: github.event_name != 'push'
         run: >
           lychee
+          --exclude '^https://github\.com/matthias-stemmler/annimate/releases/download/'
           --exclude '^https://doi\.org/10\.1093/llc/fqu057$'
           --exclude '^https://www\.fdr\.uni-hamburg\.de/record/9195/files/relANNIS-split_1\.1\.zip\?download=1$'
           --extensions html
