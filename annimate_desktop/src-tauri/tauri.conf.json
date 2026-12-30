@@ -41,6 +41,7 @@
         }
       },
       "deb": {
+        "depends": ["ca-certificates", "xdg-utils"],
         "desktopTemplate": "bundle/linux/Annimate.desktop",
         "files": {
           "/usr/share/doc/annimate/copyright": "bundle/linux/copyright",
