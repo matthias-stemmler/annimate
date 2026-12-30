@@ -14,6 +14,8 @@ env:
   CARGO_TERM_COLOR: always
   RELEASE_CONFIG_FILE: release.json
   RUSTFLAGS: --deny warnings
+  # renovate: datasource=crate versioning=semver-coerced depName=cargo-about
+  VERSION_CARGO_ABOUT: 0.9.3
   # renovate: datasource=crate versioning=semver-coerced depName=cargo-release
   VERSION_CARGO_RELEASE: 1.1.7
   # renovate: datasource=crate versioning=semver-coerced depName=parse-changelog
@@ -80,11 +82,22 @@ jobs:
         if: steps.determine-version-bump.outputs.bump != 'none'
         uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
-      - name: Install cargo-release and parse-changelog
+      - name: Install cargo-about, cargo-release and parse-changelog
         if: steps.determine-version-bump.outputs.bump != 'none'
         uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
-          tool: cargo-release@${{ env.VERSION_CARGO_RELEASE }},parse-changelog@${{ env.VERSION_PARSE_CHANGELOG }}
+          tool: cargo-about@${{ env.VERSION_CARGO_ABOUT }},cargo-release@${{ env.VERSION_CARGO_RELEASE }},parse-changelog@${{ env.VERSION_PARSE_CHANGELOG }}
+
+      - name: Set up mise
+        if: steps.determine-version-bump.outputs.bump != 'none'
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        with:
+          working_directory: annimate_desktop
+
+      - name: Install (pnpm)
+        if: steps.determine-version-bump.outputs.bump != 'none'
+        run: pnpm install
+        working-directory: annimate_desktop
 
       - name: Pre-release
         id: pre-release
@@ -118,6 +131,18 @@ jobs:
           grep "^\[$version\]" CHANGELOG.md | tee --append "$GITHUB_ENV"
           echo 'EOF' >> "$GITHUB_ENV"
           echo '--'
+
+      # Keep commands in sync with annimate_desktop/third-party-notices/README.md
+      - name: Update third-party notices
+        if: steps.determine-version-bump.outputs.bump != 'none'
+        env:
+          VERSION: ${{ steps.pre-release.outputs.version }}
+        run: |
+          mkdir -p ../target
+          cargo licenses --output-file ../target/licenses.json
+          pnpm build:licenses
+          jq --slurp --arg version "$VERSION" --slurpfile manual third-party-notices/manual.json --from-file third-party-notices/convert.jq ../target/licenses.json dist/.vite/license.json > third-party-notices/notices.json
+        working-directory: annimate_desktop
 
       - name: Create pull request
         if: steps.determine-version-bump.outputs.bump != 'none'

@@ -1,0 +1,11 @@
+[alias]
+# Checks the licenses of all crates and generates the notices, see third-party-notices/README.md
+licenses = [
+    "about",
+    "generate",
+    "--config=third-party-notices/about.toml",
+    "--fail",
+    "--locked",
+    "--manifest-path=src-tauri/Cargo.toml",
+    "third-party-notices/about.hbs",
+]

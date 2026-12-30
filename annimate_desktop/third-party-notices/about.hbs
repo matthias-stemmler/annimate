@@ -1,0 +1,6 @@
+{{!-- Input for convert.jq, uses the same keys as Vite, plus type and url --}}
+{{#each licenses}}
+{{#each used_by}}
+{ "type": "crate", "name": {{{json crate.name}}}, "version": {{{json crate.version}}}, "url": {{{json crate.repository}}}, "identifier": {{{json ../id}}}, "text": {{{json ../text}}} }
+{{/each}}
+{{/each}}

@@ -1,0 +1,57 @@
+# Config for cargo-about, see README.md
+
+# Licenses accepted for every crate
+#
+# If a crate offers a choice, e.g. "MIT OR Apache-2.0", the first match in this list is used.
+#
+# Some crates don't include a license file, so cargo-about inserts a standard text instead.
+# For MIT, this text is incomplete because the copyright holder is missing.
+# For Apache-2.0, it is complete because the license doesn't name a copyright holder.
+# That's why Apache-2.0 comes first.
+accepted = ["Apache-2.0", "BSD-3-Clause", "ISC", "MIT", "Unicode-3.0", "Zlib"]
+
+# Leave out what is not shipped (dev dependencies) or not third-party (our own crates)
+ignore-dev-dependencies = true
+private = { ignore = true }
+
+# Platforms we release for
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+]
+
+# Exceptions: licenses accepted only for a specific crate
+#
+# This is for licenses that are rare or require more than including their text.
+# Before adding one, check if the crate can be avoided.
+#
+# MPL-2.0 requires telling users where to get the source code, so `convert.jq` adds a note to these crates.
+
+[cssparser]
+accepted = ["MPL-2.0"]
+
+[cssparser-macros]
+accepted = ["MPL-2.0"]
+
+[dtoa-short]
+accepted = ["MPL-2.0"]
+
+[libbz2-rs-sys]
+accepted = ["bzip2-1.0.6"]
+
+[option-ext]
+accepted = ["MPL-2.0"]
+
+[ppmd-rust]
+accepted = ["MIT-0"]
+
+[selectors]
+accepted = ["MPL-2.0"]
+
+[target-lexicon]
+accepted = ["Apache-2.0 WITH LLVM-exception"]
+
+[zstd-sys]
+accepted = ["BSD-2-Clause"]
