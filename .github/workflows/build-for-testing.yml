@@ -77,6 +77,11 @@ jobs:
           libgtk-3-dev
           libwebkit2gtk-4.1-dev
 
+      # Must run after the Tauri dependencies have been installed
+      - name: Prepare AppImage (Linux only)
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/prepare-appimage
+
       - name: Install stable toolchain
         run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
 
@@ -109,8 +114,10 @@ jobs:
       - name: Build (pnpm)
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
+        # The release config contains settings that only work on GitHub runners, not in local builds
         run: >-
           pnpm tauri build
+          --config src-tauri/tauri.conf.release.json
           ${{ inputs.version != '' && '--config src-tauri/tauri.conf.version.json' || '' }}
           ${{ matrix.target != null && format('--target {0}', matrix.target) || '' }}
         working-directory: annimate_desktop

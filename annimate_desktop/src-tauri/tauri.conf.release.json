@@ -1,0 +1,23 @@
+{
+  "bundle": {
+    "linux": {
+      "appimage": {
+        "files": {
+          "/usr/share/common-licenses": "/usr/share/common-licenses",
+          "/usr/share/doc/annimate/copyright": "bundle/linux/copyright",
+          "/usr/share/doc/annimate/third-party-source-links.txt": "bundle/linux/third-party-source-links.txt",
+          "/usr/share/doc/annimate/third-party.txt": "bundle/linux/appimage-third-party.txt",
+          "/usr/share/doc/dconf-gsettings-backend/copyright": "/usr/share/doc/dconf-gsettings-backend/copyright",
+          "/usr/share/doc/gsettings-desktop-schemas/copyright": "/usr/share/doc/gsettings-desktop-schemas/copyright",
+          "/usr/share/doc/libbz2-1.0/copyright": "/usr/share/doc/libbz2-1.0/copyright",
+          "/usr/share/doc/libcap2/copyright": "/usr/share/doc/libcap2/copyright",
+          "/usr/share/doc/libdbus-1-3/copyright": "/usr/share/doc/libdbus-1-3/copyright",
+          "/usr/share/doc/libkeyutils1/copyright": "/usr/share/doc/libkeyutils1/copyright",
+          "/usr/share/doc/liblzma5/copyright": "/usr/share/doc/liblzma5/copyright",
+          "/usr/share/doc/libpcre3/copyright": "/usr/share/doc/libpcre3/copyright",
+          "/usr/share/doc/libselinux1/copyright": "/usr/share/doc/libselinux1/copyright"
+        }
+      }
+    }
+  }
+}
