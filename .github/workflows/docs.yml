@@ -1,6 +1,11 @@
 name: Documentation
 
 on:
+  pull_request:
+    paths:
+      - .github/workflows/docs.yml
+      - docs/user-guide/**
+      - pages/**
   push:
     branches:
       - main
@@ -15,6 +20,10 @@ permissions:
 
 env:
   RUSTFLAGS: --deny warnings
+  # renovate: datasource=crate versioning=semver-coerced depName=lychee
+  VERSION_LYCHEE: 0.25.0
+  # When updating, check whether the third-party material that mdBook adds to the pages has changed,
+  # see docs/user-guide/src/third-party-licenses.md
   # renovate: datasource=crate versioning=semver-coerced depName=mdbook
   VERSION_MDBOOK: 0.5.4
 
@@ -30,18 +39,37 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install mdbook
+      - name: Install lychee and mdbook
         uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
-          tool: mdbook@${{ env.VERSION_MDBOOK }}
-
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+          tool: lychee@${{ env.VERSION_LYCHEE }},mdbook@${{ env.VERSION_MDBOOK }}
 
       - name: Build User Guide
         run: mdbook build docs/user-guide
 
+      # Not on push, so that a site that is down doesn't block the deployment
+      # Excluded: a site that rejects automated requests and a download whose
+      # server is often down
+      # --no-ignore is needed because pages/user-guide is in .gitignore
+      - name: Check links
+        if: github.event_name != 'push'
+        run: >
+          lychee
+          --exclude '^https://doi\.org/10\.1093/llc/fqu057$'
+          --exclude '^https://www\.fdr\.uni-hamburg\.de/record/9195/files/relANNIS-split_1\.1\.zip\?download=1$'
+          --extensions html
+          --include-fragments
+          --no-ignore
+          --no-progress
+          --root-dir "$PWD/pages/user-guide"
+          pages
+
+      - name: Setup GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ./pages
@@ -51,6 +79,7 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - build-user-guide
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deploy-pages.outputs.page_url }}

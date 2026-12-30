@@ -11,3 +11,7 @@
 - [Working With Projects](projects.md)
 - [Troubleshooting](troubleshooting.md)
 - [Links](links.md)
+
+---
+
+[Third-Party Licenses](third-party-licenses.md)

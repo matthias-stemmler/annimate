@@ -36,4 +36,4 @@ If you have any kind of feedback on Annimate such as a bug report, documentation
     **Krause, Thomas & Zeldes, Amir** (2016):
     _ANNIS3: A new architecture for generic corpus query and visualization._
     in: Digital Scholarship in the Humanities 2016 (31).
-    <https://dsh.oxfordjournals.org/content/31/1/118>
+    <https://doi.org/10.1093/llc/fqu057>
