@@ -29,8 +29,6 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # Ignored advisories, in the same order as in the list below.
-          # They are only reachable via graphannis, which does not accept the
-          # fixed versions yet.
           #
           # quick-xml: denial of service through untrusted XML
           # - Safe because: we only read corpus files chosen by the user
@@ -43,6 +41,10 @@ jobs:
           # zip: extraction, AES, legacy compression, ZipStreamReader
           # - Safe because: graphannis uses none of these
           # - Remove once: graphannis uses zip >=9.0.5
+          #
+          # zbus: a message can cut the program off from D-Bus
+          # - Safe because: we only connect to the session bus
+          # - Remove once: the Tauri plugins use zbus >=6.9.0
           ignore: >-
             RUSTSEC-2026-0194, RUSTSEC-2026-0195,
 
@@ -50,4 +52,6 @@ jobs:
 
             RUSTSEC-2026-0367, RUSTSEC-2026-0368, RUSTSEC-2026-0369,
             RUSTSEC-2026-0429, RUSTSEC-2026-0545, RUSTSEC-2026-0546,
-            RUSTSEC-2026-0547, RUSTSEC-2026-0548
+            RUSTSEC-2026-0547, RUSTSEC-2026-0548,
+
+            RUSTSEC-2026-0724
