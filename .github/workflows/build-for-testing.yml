@@ -1,0 +1,180 @@
+name: Build for manual testing
+
+on:
+  workflow_dispatch:
+    inputs:
+      windows:
+        description: Windows
+        type: boolean
+        default: true
+      linux:
+        description: Linux (AppImage and Debian package)
+        type: boolean
+        default: true
+      macos-aarch64:
+        description: macOS (silicon)
+        type: boolean
+        default: true
+      macos-x86_64:
+        description: macOS (Intel)
+        type: boolean
+        default: false
+      version:
+        description: Version to build as, e.g. an older one for testing updates (default is the current version)
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: --deny warnings
+
+jobs:
+  select:
+    name: Select platforms
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Select platforms
+        id: select
+        env:
+          INPUTS: ${{ toJSON(inputs) }}
+          PLATFORMS: >-
+            [
+              { "platform": "windows", "os": "windows-latest" },
+              { "platform": "linux", "os": "ubuntu-22.04" },
+              { "platform": "macos-aarch64", "os": "macos-latest", "target": "aarch64-apple-darwin" },
+              { "platform": "macos-x86_64", "os": "macos-latest", "target": "x86_64-apple-darwin" }
+            ]
+        run: |
+          platforms=$(jq --compact-output --argjson inputs "$INPUTS" 'map(select($inputs[.platform]))' <<< "$PLATFORMS")
+          echo "platforms=$platforms" | tee --append "$GITHUB_OUTPUT"
+
+    outputs:
+      platforms: ${{ steps.select.outputs.platforms }}
+
+  build:
+    name: Build (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    needs: select
+    if: needs.select.outputs.platforms != '[]'
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.platforms) }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Tauri dependencies (Linux only)
+        if: runner.os == 'Linux'
+        run: >-
+          sudo apt-get update &&
+          sudo apt-get install -y
+          libgtk-3-dev
+          libwebkit2gtk-4.1-dev
+
+      - name: Install stable toolchain
+        run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
+
+      - name: Add Rust target (macOS only)
+        if: matrix.target != null
+        run: rustup target add ${{ matrix.target }}
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Set up mise
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        with:
+          working_directory: annimate_desktop
+
+      - name: Install (pnpm)
+        run: pnpm install
+        working-directory: annimate_desktop
+
+      - name: Override version
+        if: inputs.version != ''
+        env:
+          VERSION: ${{ inputs.version }}
+        run: >-
+          jq --null-input --arg version "$VERSION" '{ version: $version }'
+          > src-tauri/tauri.conf.version.json
+        shell: bash
+        working-directory: annimate_desktop
+
+      - name: Build (pnpm)
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
+        run: >-
+          pnpm tauri build
+          ${{ inputs.version != '' && '--config src-tauri/tauri.conf.version.json' || '' }}
+          ${{ matrix.target != null && format('--target {0}', matrix.target) || '' }}
+        working-directory: annimate_desktop
+
+      - name: Upload artifact (Windows only)
+        id: upload-windows
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: annimate-${{ matrix.platform }}-${{ github.sha }}
+          path: target/release/bundle/nsis/Annimate_*_x64-setup.exe
+          if-no-files-found: error
+
+      - name: Upload AppImage artifact (Linux only)
+        id: upload-appimage
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: annimate-${{ matrix.platform }}-appimage-${{ github.sha }}
+          path: target/release/bundle/appimage/Annimate_*_amd64.AppImage
+          if-no-files-found: error
+
+      - name: Upload Debian package artifact (Linux only)
+        id: upload-deb
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: annimate-${{ matrix.platform }}-deb-${{ github.sha }}
+          path: target/release/bundle/deb/Annimate_*_amd64.deb
+          if-no-files-found: error
+
+      - name: Upload artifact (macOS only)
+        id: upload-macos
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: annimate-${{ matrix.platform }}-${{ github.sha }}
+          path: target/${{ matrix.target }}/release/bundle/macos/Annimate.app.tar.gz
+          if-no-files-found: error
+
+      - name: Print download command (Windows only)
+        if: runner.os == 'Windows'
+        env:
+          ARTIFACT_ID: ${{ steps.upload-windows.outputs.artifact-id }}
+        run: |
+          echo 'To download, run the following command in PowerShell:'
+          echo "\$token = [Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'Enter GitHub token')).Password; curl.exe -v -L -H \"Authorization: token \$token\" https://api.github.com/repos/matthias-stemmler/annimate/actions/artifacts/$ARTIFACT_ID/zip -o annimate.zip; Expand-Archive annimate.zip -DestinationPath .; Remove-Item annimate.zip"
+        shell: bash
+
+      - name: Print download commands (Linux only)
+        if: runner.os == 'Linux'
+        env:
+          ARTIFACT_ID_APPIMAGE: ${{ steps.upload-appimage.outputs.artifact-id }}
+          ARTIFACT_ID_DEB: ${{ steps.upload-deb.outputs.artifact-id }}
+        run: |
+          echo 'To download the AppImage, run the following command:'
+          echo "read -s -p \"Enter GitHub token: \" TOKEN && curl -v -L -H \"Authorization: token \$TOKEN\" https://api.github.com/repos/matthias-stemmler/annimate/actions/artifacts/$ARTIFACT_ID_APPIMAGE/zip -o annimate.zip && unzip annimate.zip && rm annimate.zip && chmod +x Annimate_*_amd64.AppImage"
+          echo 'To download the Debian package, run the following command:'
+          echo "read -s -p \"Enter GitHub token: \" TOKEN && curl -v -L -H \"Authorization: token \$TOKEN\" https://api.github.com/repos/matthias-stemmler/annimate/actions/artifacts/$ARTIFACT_ID_DEB/zip -o annimate.zip && unzip annimate.zip && rm annimate.zip"
+
+      - name: Print download command (macOS only)
+        if: runner.os == 'macOS'
+        env:
+          ARTIFACT_ID: ${{ steps.upload-macos.outputs.artifact-id }}
+        run: |
+          echo 'To download, run the following command:'
+          echo "read -s \"TOKEN?Enter GitHub token: \" && curl -v -L -H \"Authorization: token \$TOKEN\" https://api.github.com/repos/matthias-stemmler/annimate/actions/artifacts/$ARTIFACT_ID/zip -o annimate.zip && unzip annimate.zip && rm annimate.zip && tar xzf Annimate.app.tar.gz && rm Annimate.app.tar.gz"
