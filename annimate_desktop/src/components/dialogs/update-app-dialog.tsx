@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { ExternalAnchor } from '@/components/ui/custom/external-anchor';
 import {
   DialogContent,
   DialogFooter,
@@ -7,9 +8,8 @@ import {
 } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { openUrl } from '@/lib/api';
 import { formatPercentage } from '@/lib/utils';
-import { FC, JSX } from 'react';
+import { FC } from 'react';
 import Markdown from 'react-markdown';
 
 export type UpdateData = {
@@ -125,17 +125,4 @@ export const UpdateAppDialog: FC<UpdateAppDialogProps> = ({
       </Button>
     </DialogFooter>
   </DialogContent>
-);
-
-const ExternalAnchor = (props: JSX.IntrinsicElements['a']) => (
-  <a
-    {...props}
-    onClick={(event) => {
-      event.preventDefault();
-
-      if (props.href !== undefined) {
-        openUrl(props.href);
-      }
-    }}
-  ></a>
 );

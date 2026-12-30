@@ -37,7 +37,7 @@ import {
   AlertCircle,
   ArrowDown,
   CheckCircle2,
-  ChevronsUpDown,
+  ChevronDown,
   CircleMinus,
   File,
   Folder,
@@ -63,6 +63,7 @@ export type ImportDialogProps = {
   corporaStatus: ImportCorpusStatus[] | undefined;
   messages: ImportCorpusMessage[];
   onCancelRequested?: () => void;
+  onCloseAutoFocus?: (event: Event) => void;
   onConfirm?: (addToSet: string | undefined) => void;
   result: ImportResult | undefined;
 };
@@ -74,6 +75,7 @@ export const ImportDialog: FC<ImportDialogProps> = ({
   corporaStatus,
   messages,
   onCancelRequested,
+  onCloseAutoFocus,
   onConfirm,
   result,
 }) => {
@@ -119,6 +121,7 @@ export const ImportDialog: FC<ImportDialogProps> = ({
       aria-describedby={undefined}
       className="max-w-[calc(min(64rem,80vw))]"
       noClose
+      onCloseAutoFocus={onCloseAutoFocus}
       onOpenAutoFocus={(event) => {
         event.preventDefault();
 
@@ -534,7 +537,7 @@ const CorpusStatusDisplay: FC<CorpusStatusDisplayProps> = ({
 
       <CollapsibleTrigger asChild>
         <Button
-          className="flex h-8 w-0 flex-1 items-center justify-between pl-2"
+          className="flex h-8 w-0 flex-1 items-center justify-between pl-2 [&[data-state=open]>svg]:rotate-180"
           variant="ghost"
         >
           <div className="flex w-0 flex-1 text-left">
@@ -546,7 +549,7 @@ const CorpusStatusDisplay: FC<CorpusStatusDisplayProps> = ({
             </span>
           </div>
 
-          <ChevronsUpDown className="ml-2 size-4" />
+          <ChevronDown className="ml-2 size-4 transition-transform" />
         </Button>
       </CollapsibleTrigger>
     </div>

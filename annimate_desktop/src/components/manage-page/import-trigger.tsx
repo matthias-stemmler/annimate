@@ -13,7 +13,7 @@ import { downloadDir, open } from '@/lib/api';
 import { OpenDialogOptions } from '@/lib/api-types';
 import { useAddCorporaToSet, useImportCorpora } from '@/lib/store';
 import { File, Folder, FolderInput } from 'lucide-react';
-import { FC } from 'react';
+import { FC, useRef } from 'react';
 
 export type ImportTriggerProps = {
   onImportedIntoCorpusSet?: (corpusSet: string | undefined) => void;
@@ -37,6 +37,7 @@ export const ImportTrigger: FC<ImportTriggerProps> = ({
 
   const { toast } = useToast();
   const [dialogOpen, setDialogOpen, dialogKey] = useDialogState();
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const importCorporaFromDialog = async (options: OpenDialogOptions) => {
     const pathsRaw = await open({
@@ -54,7 +55,7 @@ export const ImportTrigger: FC<ImportTriggerProps> = ({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button className="absolute right-3">
+          <Button ref={triggerRef} className="absolute right-3">
             <FolderInput className="mr-2 size-4" />
             Import corpora
           </Button>
@@ -114,6 +115,10 @@ export const ImportTrigger: FC<ImportTriggerProps> = ({
           corporaStatus={corporaStatus}
           messages={messages}
           onCancelRequested={requestCancel}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            triggerRef.current?.focus();
+          }}
           onConfirm={(addToSet) => {
             if (addToSet !== undefined && result?.type === 'imported') {
               addCorporaToSet(
