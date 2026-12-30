@@ -16,7 +16,7 @@ In order to install Annimate, go through the following steps:
 2. Run the downloaded `.exe` file and follow the instructions of the installation wizard
 3. Afterwards, you can run Annimate through the Windows start menu entry and/or the link on your desktop, depending on the options you chose in the installation wizard
 
-### Automatic updates
+### Automatic Updates
 
 Every time Annimate is started, it automatically checks for updates in the background. If there is an update, you are presented with a dialog telling you that an update is available and listing the most important changes. You can then choose to either
 
@@ -47,7 +47,7 @@ In order to use the AppImage, go through the following steps:
    ./Annimate*.AppImage
    ```
 
-#### Automatic updates
+#### Automatic Updates
 
 Every time Annimate is started, it automatically checks for updates in the background. If there is an update, you are presented with a dialog telling you that an update is available and listing the most important changes. You can then choose to either
 
@@ -77,7 +77,7 @@ In order to install the Debian package, go through the following steps:
    Annimate
    ```
 
-#### Automatic updates
+#### Automatic Updates
 
 Every time Annimate is started, it automatically checks for updates in the background. If there is an update, you are presented with a dialog telling you that an update is available and listing the most important changes. You can then choose to either
 
@@ -135,7 +135,7 @@ In order to install Annimate, go through the following steps:
    ![Screenshot of macOS home folder](img/macos-home.png)
    ![Screenshot of macOS applications folder](img/macos-applications.png)
 
-#### Automatic updates
+#### Automatic Updates
 
 Every time Annimate is started, it automatically checks for updates in the background. If there is an update, you are presented with a dialog telling you that an update is available and listing the most important changes. You can then choose to either
 

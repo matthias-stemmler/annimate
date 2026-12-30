@@ -39,5 +39,5 @@ Reference corpora of historical German (see [Deutsch Diachron Digital](https://w
 
 ## References
 
-- **Krause, Thomas & Zeldes, Amir** (2016): _ANNIS3: A new architecture for generic corpus query and visualization._ in: Digital Scholarship in the Humanities 2016 (31). <https://dsh.oxfordjournals.org/content/31/1/118>
+- **Krause, Thomas & Zeldes, Amir** (2016): _ANNIS3: A new architecture for generic corpus query and visualization._ in: Digital Scholarship in the Humanities 2016 (31). <https://doi.org/10.1093/llc/fqu057>
 - **Stemmler, M., & Zeman, S.** (2026). _Annimate: Ein Tool zum Datenexport aus den historischen Referenzkorpora._ Online-Only Publikationen Des Leibniz-Instituts für Deutsche Sprache, 16. <https://doi.org/10.21248/idsopen.16.2026.72>

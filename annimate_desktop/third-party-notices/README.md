@@ -157,3 +157,10 @@ For each library that is new:
 - The package uses the libraries of the system, so it has no notices for them.
 - [`copyright`](../src-tauri/bundle/linux/copyright) is installed as `/usr/share/doc/annimate/copyright`. It has Annimate's own license and points to the "Help" menu for the rest.
 - The Tauri CLI adds a prebuilt GStreamer plugin to the package. Annimate doesn't use it, but Tauri can't leave it out. It has an entry in `manual.json`; the Rust crates compiled into it are not listed.
+
+### User guide
+
+The published user guide contains material that is not in the app:
+
+- **From mdBook:** listed in [`third-party-licenses.md`](../../docs/user-guide/src/third-party-licenses.md). Check the list whenever the version of mdBook changes.
+- **Lucide icons:** their license is [next to them](../../docs/user-guide/src/img/LICENSE-lucide.txt)
