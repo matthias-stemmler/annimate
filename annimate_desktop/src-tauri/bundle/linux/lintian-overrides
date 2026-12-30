@@ -1,0 +1,17 @@
+# Reasons for not fixing what lintian reports for the Debian package.
+# To check the package, run: lintian --display-info --pedantic --show-overrides <file>
+
+# Every system that has the WebKitGTK version we depend on has a suitable C library.
+annimate: missing-dependency-on-libc
+
+# A second changelog in the format of Debian is not worth maintaining. See the release notes on GitHub for the changes.
+annimate: no-changelog
+
+# Annimate has no command-line options to describe.
+annimate: no-manual-page
+
+# This check is for C programs. Annimate is written in Rust, and the plugin is a prebuilt file from Tauri.
+annimate: hardening-no-fortify-functions
+
+# The section only names the compilers used. Tauri has no option to remove it.
+annimate: binary-has-unneeded-section
