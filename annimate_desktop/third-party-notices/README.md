@@ -77,6 +77,7 @@ The current entries, in the order of the file. Each name links to where the text
 | --- | --- | --- |
 | [@tailwindcss/typography](https://github.com/tailwindlabs/tailwindcss-typography/blob/HEAD/LICENSE) | all downloads | only the CSS it generates is in the app |
 | [libm](https://github.com/rust-lang/rust/blob/HEAD/library/compiler-builtins/libm/LICENSE.txt) | all downloads | part of the Rust standard library |
+| Libraries from Ubuntu | AppImage | added by the bundler, see [AppImage](#appimage). The text is our own. |
 | [Microsoft WebView2 Loader](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3800.47/License) | Windows | comes with the crate webview2-com-sys, whose license doesn't mention it |
 | [Nullsoft Scriptable Install System](https://github.com/kichik/nsis/blob/HEAD/COPYING) | Windows installer | added by the bundler |
 | [react-hot-toast](https://github.com/timolins/react-hot-toast/blob/HEAD/LICENSE) | all downloads | code copied into the repo |
@@ -109,6 +110,47 @@ The current entries, in the order of the file. Each name links to where the text
 | [webview2-com and related crates](https://github.com/wravery/webview2-rs/blob/HEAD/LICENSE) | none in the crates |
 
 ## Outside the app
+
+### AppImage
+
+The AppImage contains libraries from Ubuntu packages. For most of these packages, the bundler copies the copyright file to `usr/share/doc/<package>/copyright` by itself.
+
+The rule for the rest goes by source package, because all packages built from the same source have the same copyright file: for every source package that a file in the AppImage comes from, the AppImage needs the copyright file of one of its packages.
+
+The release takes care of this in four steps. The first three are done by the action [Prepare AppImage](../../.github/actions/prepare-appimage/action.yml), which the [release workflow](../../.github/workflows/release.yml) runs before building:
+
+1. It deletes files that Tauri would copy into the AppImage, but Annimate doesn't use, e.g. plugins for printing.
+   - This also keeps the libraries they need out of the AppImage.
+   - One of those libraries is only available under the GPL.
+2. It sets `LINUXDEPLOY_EXCLUDED_LIBRARIES` to keep out libraries that nothing in the AppImage needs. The bundler adds them because of a [known issue](https://github.com/linuxdeploy/linuxdeploy/issues/83).
+3. It writes a list of links to the source code of the packages.
+4. [`tauri.conf.release.json`](../src-tauri/tauri.conf.release.json) adds
+   - this list
+   - the copyright files that are still missing by this rule
+   - the license texts that the copyright files refer to
+   - [`appimage-third-party.txt`](../src-tauri/bundle/linux/appimage-third-party.txt), which tells users where to find all of this
+
+   Only the release uses this config, because most of these files only exist on Debian and Ubuntu.
+
+The [builds for manual testing](../../.github/workflows/build-for-testing.yml) do the same, so their AppImage has the same contents as a released one.
+
+The bundled libraries can change when
+
+- the workflow moves to another Ubuntu version, or
+- Tauri changes its bundler
+
+To check a new AppImage, extract it and the previous one, and compare what they have in `usr/lib`:
+
+```sh
+./Annimate_x.y.z_amd64.AppImage --appimage-extract # creates the folder squashfs-root
+```
+
+For each library that is new:
+
+1. Find its package with `dpkg -S <file name>`, on the Ubuntu version and with the packages that the workflow uses.
+2. Find its source package with `dpkg-query --show --showformat '${source:Package}' <package>`.
+3. If the AppImage has no `usr/share/doc/<package>/copyright` for any package of this source package, add the one of this package to `tauri.conf.release.json`.
+4. Read the copyright file. If the library is only available under the GPL, find out which file needs it, and delete that file in the workflow.
 
 ### Debian package
 

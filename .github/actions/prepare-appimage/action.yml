@@ -1,0 +1,36 @@
+name: Prepare AppImage
+description: Prepares an Ubuntu runner for bundling the AppImage, see annimate_desktop/third-party-notices/README.md
+
+runs:
+  using: composite
+
+  steps:
+    # Tauri copies these files into the AppImage, but Annimate doesn't use them.
+    # Removing them keeps them and the libraries they need out of the AppImage.
+    - name: Remove unused files
+      run: >-
+        sudo rm
+        /usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders/io-wmf.a
+        /usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-tiff.so
+        /usr/lib/x86_64-linux-gnu/gio/modules/libgioenvironmentproxy.so
+        /usr/lib/x86_64-linux-gnu/gio/modules/libgiognomeproxy.so
+        /usr/lib/x86_64-linux-gnu/gio/modules/libgiognutls.so
+        /usr/lib/x86_64-linux-gnu/gio/modules/libgiolibproxy.so
+        /usr/lib/x86_64-linux-gnu/girepository-1.0/*.typelib
+        /usr/lib/x86_64-linux-gnu/gtk-3.0/3.0.0/printbackends/libprintbackend-cups.so
+        /usr/share/glib-2.0/schemas/gschema.dtd
+      shell: bash
+
+    # The AppImage bundler adds these libraries although nothing in the AppImage needs them,
+    # see https://github.com/linuxdeploy/linuxdeploy/issues/83
+    - name: Exclude unneeded libraries
+      run: echo 'LINUXDEPLOY_EXCLUDED_LIBRARIES=libbsd.so*;libgraphite2.so*;libmd.so*;libXau.so*;libxcb-randr.so*;libXdmcp.so*' >> "$GITHUB_ENV"
+      shell: bash
+
+    # The AppImage contains libraries from Ubuntu packages. This lists where to get their source code.
+    - name: List third-party source links
+      run: >-
+        dpkg-query --show
+        --showformat '${Package} https://launchpad.net/ubuntu/+source/${source:Package}/${source:Version}\n'
+        > annimate_desktop/src-tauri/bundle/linux/third-party-source-links.txt
+      shell: bash
