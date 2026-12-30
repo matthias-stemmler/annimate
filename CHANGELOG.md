@@ -6,6 +6,10 @@
 
 - Added an item "Third-party licenses" to the "Help" menu for viewing the licenses of the third-party software contained in Annimate.
 
+### Fixed
+
+- On Linux, file dialogs now also open on systems where the "Documents" and "Downloads" folders are not configured.
+
 ## [1.9.2] - 2026-12-17
 
 ### Fixed

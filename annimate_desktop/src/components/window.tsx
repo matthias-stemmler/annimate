@@ -13,7 +13,8 @@ import {
 } from '@/components/ui/menubar';
 import { useToast } from '@/components/ui/use-toast';
 import { UpdateAppTrigger } from '@/components/update-app-trigger';
-import { documentDir, exit, open, openUrl, save } from '@/lib/api';
+import { exit, open, openUrl, save } from '@/lib/api';
+import { defaultDocumentDir } from '@/lib/default-dirs';
 import { useIsExporting } from '@/lib/mutations';
 import { useLoadProject, useSaveProject } from '@/lib/store';
 import { URL_ANNIMATE_USER_GUIDE, URL_AQL_OPERATORS } from '@/lib/urls';
@@ -84,7 +85,7 @@ export const Window: FC = () => {
               disabled={isExporting}
               onSelect={async () => {
                 const inputFile = await open({
-                  defaultPath: await documentDir(),
+                  defaultPath: await defaultDocumentDir(),
                   filters: PROJECT_FILTERS,
                   title: 'Load project',
                 });
@@ -158,7 +159,7 @@ export const Window: FC = () => {
             <MenubarItem
               onSelect={async () => {
                 const outputFile = await save({
-                  defaultPath: await documentDir(),
+                  defaultPath: await defaultDocumentDir(),
                   filters: PROJECT_FILTERS,
                   title: 'Save project',
                 });

@@ -6,7 +6,8 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { useToast } from '@/components/ui/use-toast';
-import { documentDir, openPath, revealItemInDir, save } from '@/lib/api';
+import { openPath, revealItemInDir, save } from '@/lib/api';
+import { defaultDocumentDir } from '@/lib/default-dirs';
 import { CancellableOperationError } from '@/lib/mutations';
 import {
   useExportMatches,
@@ -89,7 +90,7 @@ export const ExportTrigger = () => {
             onClick={async () => {
               const exportFormat = getExportFormat();
               const outputFile = await save({
-                defaultPath: await documentDir(),
+                defaultPath: await defaultDocumentDir(),
                 filters: EXPORT_FORMAT_FILTERS[exportFormat],
                 title: 'Export to file',
               });
