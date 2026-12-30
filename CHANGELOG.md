@@ -2,6 +2,10 @@
 
 ## [Unreleased] - (release date)
 
+### Added
+
+- Added an item "Third-party licenses" to the "Help" menu for viewing the licenses of the third-party software contained in Annimate.
+
 ## [1.9.2] - 2026-12-17
 
 ### Fixed

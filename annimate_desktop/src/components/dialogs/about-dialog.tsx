@@ -10,13 +10,17 @@ import {
 } from '@/components/ui/dialog';
 import { openUrl } from '@/lib/api';
 import { URL_ANNIMATE, URL_GRAPHANNIS } from '@/lib/urls';
-import { RefObject, useEffect, useMemo, useRef } from 'react';
+import { FC, RefObject, useEffect, useMemo, useRef } from 'react';
 
 const ANIMATION_DURATION = 2000;
 const ANIMATION_INITIAL_DELAY = 3000;
 const logoTiming = (t: number) => 1 - Math.pow(t - 1, 2);
 
-export const AboutDialog = () => {
+export type AboutDialogProps = {
+  onCloseAutoFocus?: (event: Event) => void;
+};
+
+export const AboutDialog: FC<AboutDialogProps> = ({ onCloseAutoFocus }) => {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const triggerLogoAnimation = useLogoAnimation(logoRef);
@@ -24,6 +28,7 @@ export const AboutDialog = () => {
   return (
     <DialogContent
       aria-describedby={undefined}
+      onCloseAutoFocus={onCloseAutoFocus}
       onOpenAutoFocus={(event) => {
         event.preventDefault();
         closeButtonRef.current?.focus();
