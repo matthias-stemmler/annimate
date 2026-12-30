@@ -3,7 +3,8 @@ name: Validate CFF
 on:
   pull_request:
     paths:
-      - 'CITATION.cff'
+      - .github/workflows/validate-cff.yml
+      - CITATION.cff
   workflow_dispatch:
 
 permissions:
