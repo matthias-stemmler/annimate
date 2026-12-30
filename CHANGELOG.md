@@ -2,6 +2,8 @@
 
 ## [Unreleased] - (release date)
 
+## [1.9.3] - 2026-12-30
+
 ### Added
 
 - Added an item "Third-party licenses" to the "Help" menu for viewing the licenses of the third-party software contained in Annimate.
@@ -208,7 +210,8 @@
 Initial version
 
 <!-- next-url -->
-[Unreleased]: https://github.com/matthias-stemmler/annimate/compare/v1.9.2...HEAD
+[Unreleased]: https://github.com/matthias-stemmler/annimate/compare/v1.9.3...HEAD
+[1.9.3]: https://github.com/matthias-stemmler/annimate/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/matthias-stemmler/annimate/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/matthias-stemmler/annimate/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/matthias-stemmler/annimate/compare/v1.8.1...v1.9.0
