@@ -1,5 +1,5 @@
 {
-  "annimateVersion": "1.9.2",
+  "annimateVersion": "1.9.3",
   "licenses": [
     {
       "id": "0BSD (tslib)",
@@ -734,11 +734,6 @@
     {
       "id": "MIT (quick-xml)",
       "name": "MIT",
-      "text": "The MIT License (MIT)\n\nCopyright (c) 2016 Johann Tuffe\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n"
-    },
-    {
-      "id": "MIT (quick-xml) 2",
-      "name": "MIT",
       "text": "The MIT License (MIT)\r\n\r\nCopyright (c) 2016 Johann Tuffe\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy\r\nof this software and associated documentation files (the \"Software\"), to deal\r\nin the Software without restriction, including without limitation the rights\r\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\r\ncopies of the Software, and to permit persons to whom the Software is\r\nfurnished to do so, subject to the following conditions:\r\n\r\n\r\nThe above copyright notice and this permission notice shall be included in\r\nall copies or substantial portions of the Software.\r\n\r\n\r\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\r\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\r\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE\r\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\r\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\r\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\r\nTHE SOFTWARE.\r\n"
     },
     {
@@ -1113,21 +1108,21 @@
     },
     {
       "name": "@radix-ui/react-checkbox",
-      "version": "1.4.6",
+      "version": "1.4.8",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
       "name": "@radix-ui/react-collapsible",
-      "version": "1.2.6",
+      "version": "1.2.8",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
       "name": "@radix-ui/react-collection",
-      "version": "1.2.4",
+      "version": "1.2.6",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
@@ -1148,7 +1143,7 @@
     },
     {
       "name": "@radix-ui/react-dialog",
-      "version": "1.3.6",
+      "version": "1.3.8",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
@@ -1162,175 +1157,175 @@
     },
     {
       "name": "@radix-ui/react-dismissable-layer",
-      "version": "1.2.5",
+      "version": "1.3.1",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
       "name": "@radix-ui/react-dropdown-menu",
-      "version": "2.3.1",
+      "version": "2.3.3",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
       "name": "@radix-ui/react-focus-guards",
-      "version": "1.2.2",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-focus-scope",
-      "version": "1.3.5",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-id",
-      "version": "1.1.7",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-label",
-      "version": "2.1.21",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-menu",
-      "version": "2.3.1",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-menubar",
-      "version": "1.3.1",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-popper",
-      "version": "1.5.1",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-portal",
-      "version": "1.3.1",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-presence",
-      "version": "1.1.15",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-primitive",
-      "version": "2.2.4",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-progress",
-      "version": "1.2.5",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-radio-group",
-      "version": "1.5.6",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-roving-focus",
-      "version": "1.2.6",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-scroll-area",
-      "version": "1.4.5",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-select",
-      "version": "2.5.1",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-separator",
       "version": "1.2.4",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
-      "name": "@radix-ui/react-slot",
-      "version": "1.5.4",
+      "name": "@radix-ui/react-focus-scope",
+      "version": "1.4.1",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
-      "name": "@radix-ui/react-tabs",
+      "name": "@radix-ui/react-id",
+      "version": "1.1.9",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-label",
+      "version": "2.1.23",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-menu",
+      "version": "2.3.3",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-menubar",
+      "version": "1.3.3",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-popper",
+      "version": "1.5.3",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-portal",
+      "version": "1.3.3",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-presence",
+      "version": "1.1.17",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-primitive",
+      "version": "2.2.6",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-progress",
+      "version": "1.2.7",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-radio-group",
+      "version": "1.5.8",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-roving-focus",
+      "version": "1.3.1",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-scroll-area",
+      "version": "1.4.7",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-select",
+      "version": "2.5.3",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-separator",
       "version": "1.2.6",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
+      "name": "@radix-ui/react-slot",
+      "version": "1.5.6",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
+      "name": "@radix-ui/react-tabs",
+      "version": "1.2.8",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
       "name": "@radix-ui/react-toast",
-      "version": "1.3.6",
+      "version": "1.3.8",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
       "name": "@radix-ui/react-tooltip",
-      "version": "1.5.1",
+      "version": "1.5.3",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
       "name": "@radix-ui/react-use-callback-ref",
-      "version": "1.1.7",
+      "version": "1.1.9",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
       "name": "@radix-ui/react-use-controllable-state",
-      "version": "1.3.4",
+      "version": "1.3.6",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
       "name": "@radix-ui/react-use-effect-event",
-      "version": "0.0.7",
+      "version": "0.0.9",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
@@ -1344,28 +1339,28 @@
     },
     {
       "name": "@radix-ui/react-use-layout-effect",
-      "version": "1.1.6",
-      "licenses": [
-        "MIT (@radix-ui/react-checkbox)"
-      ]
-    },
-    {
-      "name": "@radix-ui/react-use-size",
       "version": "1.1.8",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
+      "name": "@radix-ui/react-use-size",
+      "version": "1.1.10",
+      "licenses": [
+        "MIT (@radix-ui/react-checkbox)"
+      ]
+    },
+    {
       "name": "@radix-ui/react-visually-hidden",
-      "version": "1.2.17",
+      "version": "1.2.19",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
     },
     {
       "name": "@radix-ui/utils",
-      "version": "0.0.6",
+      "version": "0.0.8",
       "licenses": [
         "MIT (@radix-ui/react-checkbox)"
       ]
@@ -1379,14 +1374,14 @@
     },
     {
       "name": "@tanstack/query-core",
-      "version": "5.108.9",
+      "version": "5.109.0",
       "licenses": [
         "MIT (@tanstack/query-core)"
       ]
     },
     {
       "name": "@tanstack/react-query",
-      "version": "5.108.9",
+      "version": "5.109.0",
       "licenses": [
         "MIT (@tanstack/query-core)"
       ]
@@ -1428,7 +1423,7 @@
     },
     {
       "name": "@ungap/structured-clone",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "licenses": [
         "ISC (@ungap/structured-clone)"
       ]
@@ -1571,7 +1566,7 @@
     },
     {
       "name": "async-trait",
-      "version": "0.1.92",
+      "version": "0.1.95",
       "url": "https://github.com/dtolnay/async-trait",
       "licenses": [
         "Apache-2.0 (allocator-api2)"
@@ -1674,7 +1669,7 @@
     },
     {
       "name": "bitflags",
-      "version": "2.13.2",
+      "version": "2.13.3",
       "url": "https://github.com/bitflags/bitflags",
       "licenses": [
         "Apache-2.0 (ascii-canvas)"
@@ -1787,7 +1782,7 @@
     },
     {
       "name": "cargo-platform",
-      "version": "0.3.3",
+      "version": "0.3.5",
       "url": "https://github.com/rust-lang/cargo",
       "licenses": [
         "Apache-2.0 (adler2)"
@@ -1811,7 +1806,7 @@
     },
     {
       "name": "cc",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "url": "https://github.com/rust-lang/cc-rs",
       "licenses": [
         "Apache-2.0 (ascii-canvas)"
@@ -1860,7 +1855,7 @@
     },
     {
       "name": "cipher",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "url": "https://github.com/RustCrypto/traits",
       "licenses": [
         "Apache-2.0 (aes)"
@@ -2257,7 +2252,7 @@
     },
     {
       "name": "dom_query",
-      "version": "0.30.0",
+      "version": "0.30.1",
       "url": "https://github.com/niklak/dom_query",
       "licenses": [
         "MIT (dom_query)"
@@ -2482,7 +2477,7 @@
     },
     {
       "name": "field-offset",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "url": "https://github.com/Diggsey/rust-field-offset",
       "licenses": [
         "Apache-2.0 (allocator-api2)"
@@ -2523,7 +2518,7 @@
     },
     {
       "name": "flate2",
-      "version": "1.1.11",
+      "version": "1.2.0",
       "url": "https://github.com/rust-lang/flate2-rs",
       "licenses": [
         "Apache-2.0 (ascii-canvas)"
@@ -2991,7 +2986,7 @@
     },
     {
       "name": "hyper-util",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "url": "https://github.com/hyperium/hyper-util",
       "licenses": [
         "MIT (hyper-util)"
@@ -3119,7 +3114,7 @@
     },
     {
       "name": "inline-style-parser",
-      "version": "0.2.9",
+      "version": "0.2.11",
       "licenses": [
         "MIT (inline-style-parser)"
       ]
@@ -3864,8 +3859,8 @@
     },
     {
       "name": "ordered-stream",
-      "version": "0.2.0",
-      "url": "https://github.com/danieldg/ordered-stream",
+      "version": "0.2.1",
+      "url": "https://github.com/z-galaxy/ordered-stream",
       "licenses": [
         "Apache-2.0 (ascii-canvas)"
       ]
@@ -4024,7 +4019,7 @@
     },
     {
       "name": "plist",
-      "version": "1.10.5",
+      "version": "1.11.1",
       "url": "https://github.com/ebarnard/rust-plist/",
       "licenses": [
         "MIT (plist)"
@@ -4088,7 +4083,7 @@
     },
     {
       "name": "proc-macro2",
-      "version": "1.0.107",
+      "version": "1.0.113",
       "url": "https://github.com/dtolnay/proc-macro2",
       "licenses": [
         "Apache-2.0 (allocator-api2)"
@@ -4106,12 +4101,12 @@
       "version": "0.28.2",
       "url": "https://github.com/tafia/quick-xml",
       "licenses": [
-        "MIT (quick-xml) 2"
+        "MIT (quick-xml)"
       ]
     },
     {
       "name": "quick-xml",
-      "version": "0.42.0",
+      "version": "0.43.0",
       "url": "https://github.com/tafia/quick-xml",
       "licenses": [
         "MIT (quick-xml)"
@@ -4209,7 +4204,7 @@
     },
     {
       "name": "react-resizable-panels",
-      "version": "4.28.0",
+      "version": "4.28.2",
       "licenses": [
         "MIT (react-resizable-panels)"
       ]
@@ -4346,7 +4341,7 @@
     },
     {
       "name": "rustix",
-      "version": "1.1.6",
+      "version": "1.1.7",
       "url": "https://github.com/bytecodealliance/rustix",
       "licenses": [
         "Apache-2.0 (ascii-canvas)",
@@ -4659,7 +4654,7 @@
     },
     {
       "name": "siphasher",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "url": "https://github.com/jedisct1/rust-siphash",
       "licenses": [
         "Apache-2.0 (cmov)"
@@ -4794,7 +4789,7 @@
     },
     {
       "name": "style-to-object",
-      "version": "2.0.2",
+      "version": "2.0.4",
       "licenses": [
         "MIT (style-to-object)"
       ]
@@ -4825,7 +4820,7 @@
     },
     {
       "name": "syn",
-      "version": "3.0.10",
+      "version": "3.0.12",
       "url": "https://github.com/dtolnay/syn",
       "licenses": [
         "Apache-2.0 (allocator-api2)"
@@ -5110,7 +5105,7 @@
     },
     {
       "name": "thiserror",
-      "version": "2.0.24",
+      "version": "2.0.27",
       "url": "https://github.com/dtolnay/thiserror",
       "licenses": [
         "Apache-2.0 (allocator-api2)"
@@ -5126,7 +5121,7 @@
     },
     {
       "name": "thiserror-impl",
-      "version": "2.0.24",
+      "version": "2.0.27",
       "url": "https://github.com/dtolnay/thiserror",
       "licenses": [
         "Apache-2.0 (allocator-api2)"
@@ -5166,7 +5161,7 @@
     },
     {
       "name": "tokio",
-      "version": "1.55.0",
+      "version": "1.55.1",
       "url": "https://github.com/tokio-rs/tokio",
       "licenses": [
         "MIT (tokio)"
@@ -5493,7 +5488,7 @@
     },
     {
       "name": "uuid",
-      "version": "1.29.3",
+      "version": "1.30.0",
       "url": "https://github.com/uuid-rs/uuid",
       "licenses": [
         "Apache-2.0 (ascii-canvas)"
@@ -5898,7 +5893,7 @@
     },
     {
       "name": "zbus",
-      "version": "5.19.0",
+      "version": "5.19.2",
       "url": "https://github.com/z-galaxy/zbus/",
       "licenses": [
         "MIT (zbus)"
@@ -5906,7 +5901,7 @@
     },
     {
       "name": "zbus_macros",
-      "version": "5.19.0",
+      "version": "5.19.2",
       "url": "https://github.com/z-galaxy/zbus/",
       "licenses": [
         "MIT (zbus)"
@@ -6034,7 +6029,7 @@
     },
     {
       "name": "zstd",
-      "version": "0.14.5",
+      "version": "0.14.6",
       "url": "https://github.com/gyscos/zstd-rs",
       "licenses": [
         "BSD-3-Clause (zstd)"
@@ -6050,7 +6045,7 @@
     },
     {
       "name": "zstd-safe",
-      "version": "8.4.0",
+      "version": "8.5.0",
       "url": "https://github.com/gyscos/zstd-rs",
       "licenses": [
         "BSD-3-Clause (zstd)"
@@ -6058,7 +6053,7 @@
     },
     {
       "name": "zstd-sys",
-      "version": "2.2.0+zstd.1.6.0",
+      "version": "2.2.1+zstd.1.6.0",
       "url": "https://github.com/gyscos/zstd-rs",
       "licenses": [
         "BSD-2-Clause (zstd-sys)",
@@ -6076,7 +6071,7 @@
     },
     {
       "name": "zvariant",
-      "version": "5.15.1",
+      "version": "5.15.2",
       "url": "https://github.com/z-galaxy/zbus/",
       "licenses": [
         "MIT (zbus)"
@@ -6092,7 +6087,7 @@
     },
     {
       "name": "zvariant_utils",
-      "version": "4.2.0",
+      "version": "4.2.1",
       "url": "https://github.com/z-galaxy/zbus/",
       "licenses": [
         "MIT (cargo_metadata)"
