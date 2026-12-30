@@ -12,5 +12,9 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "vite.config.mock.ts"]
+  "include": [
+    "vite.config.ts",
+    "vite.config.licenses.ts",
+    "vite.config.mock.ts"
+  ]
 }

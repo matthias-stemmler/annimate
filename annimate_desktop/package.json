@@ -18,6 +18,7 @@
   },
   "scripts": {
     "build": "tsc && vite build",
+    "build:licenses": "vite build --config vite.config.licenses.ts",
     "check": "tsc --noEmit",
     "dev": "vite",
     "dev:mock": "vite --config vite.config.mock.ts",
