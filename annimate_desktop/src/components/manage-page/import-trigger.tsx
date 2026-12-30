@@ -9,8 +9,9 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/components/ui/use-toast';
-import { downloadDir, open } from '@/lib/api';
+import { open } from '@/lib/api';
 import { OpenDialogOptions } from '@/lib/api-types';
+import { defaultDownloadDir } from '@/lib/default-dirs';
 import { useAddCorporaToSet, useImportCorpora } from '@/lib/store';
 import { File, Folder, FolderInput } from 'lucide-react';
 import { FC, useRef } from 'react';
@@ -41,7 +42,7 @@ export const ImportTrigger: FC<ImportTriggerProps> = ({
 
   const importCorporaFromDialog = async (options: OpenDialogOptions) => {
     const pathsRaw = await open({
-      defaultPath: await downloadDir(),
+      defaultPath: await defaultDownloadDir(),
       ...options,
     });
 
