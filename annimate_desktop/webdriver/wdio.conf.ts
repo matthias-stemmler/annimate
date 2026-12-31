@@ -1,34 +1,46 @@
-import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
-let cleanExit = false;
-let tauriDriver: ChildProcess | undefined;
-
 export const config: WebdriverIO.Config = {
-  hostname: '127.0.0.1',
-  port: 4444,
   specs: ['./tests/**/*.ts'],
+  // The spec files share one app instance, so they can't run in parallel
   maxInstances: 1,
   capabilities: [
     {
-      'wdio:maxInstances': 1,
       'tauri:options': {
-        application: '../../target/debug/Annimate',
+        // `@wdio/tauri-service` needs the absolute path
+        // including the file extension
+        application: path.resolve(
+          __dirname,
+          '../../target/debug',
+          process.platform === 'win32' ? 'Annimate.exe' : 'Annimate',
+        ),
       },
     },
+  ],
+  services: [
+    [
+      '@wdio/tauri-service',
+      {
+        captureBackendLogs: true,
+        captureFrontendLogs: true,
+      },
+    ],
   ],
   reporters: ['spec'],
   framework: 'mocha',
   mochaOpts: {
-    ui: 'bdd',
+    require: ['./hooks.ts'],
     timeout: 60000,
+    ui: 'bdd',
   },
 
+  // Runs before the `onPrepare` hook of `@wdio/tauri-service`,
+  // which starts the app, so the app can be built here
   onPrepare: () => {
     const desktopDir = path.resolve(__dirname, '..');
 
@@ -64,46 +76,4 @@ export const config: WebdriverIO.Config = {
       throw new Error(`tauri build failed with exit code ${result.status}`);
     }
   },
-
-  beforeSession: () => {
-    tauriDriver = spawn(
-      path.resolve(os.homedir(), '.cargo', 'bin', 'tauri-driver'),
-      [],
-      { stdio: [null, process.stdout, process.stderr] },
-    );
-
-    tauriDriver.on('exit', (code) => {
-      if (!cleanExit) {
-        console.error('tauri-driver exited with code:', code);
-        process.exit(1);
-      }
-    });
-    tauriDriver.on('error', (error) => {
-      console.error('tauri-driver error:', error);
-      process.exit(1);
-    });
-  },
-
-  afterSession: () => {
-    closeTauriDriver();
-  },
 };
-
-const closeTauriDriver = () => {
-  cleanExit = true;
-  tauriDriver?.kill();
-};
-
-const cleanup = () => {
-  try {
-    closeTauriDriver();
-  } finally {
-    process.exit();
-  }
-};
-
-process.on('exit', cleanup);
-process.on('SIGINT', cleanup);
-process.on('SIGTERM', cleanup);
-process.on('SIGHUP', cleanup);
-process.on('SIGBREAK', cleanup);

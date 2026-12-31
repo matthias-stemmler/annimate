@@ -5,3 +5,7 @@ declare namespace WebdriverIO {
     };
   }
 }
+
+interface Window {
+  __WEBDRIVER_CONSOLE_ISSUES__: string[];
+}

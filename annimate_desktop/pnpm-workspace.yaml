@@ -59,6 +59,8 @@ catalog:
   '@wdio/local-runner': ^10.2.0
   '@wdio/mocha-framework': ^10.2.0
   '@wdio/spec-reporter': ^10.2.0
+  '@wdio/tauri-plugin': ^2.0.0
+  '@wdio/tauri-service': ^2.0.0
   '@wdio/types': ^10.2.0
   babel-plugin-react-compiler: ^1.0.0
   class-variance-authority: ^0.7.1

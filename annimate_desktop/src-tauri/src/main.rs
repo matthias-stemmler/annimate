@@ -35,7 +35,7 @@ fn main() {
     // having an existing handle.
     tauri::async_runtime::set(runtime.handle().clone());
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default()
         // Must be registered first, see https://v2.tauri.app/plugin/single-instance/
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
             // In case this instance is terminated because another instance is already running,
@@ -53,7 +53,14 @@ fn main() {
             tauri_plugin_window_state::Builder::new()
                 .skip_initial_state("main") // state will be restored manually, see below
                 .build(),
-        )
+        );
+
+    #[cfg(feature = "webdriver")]
+    let builder = builder
+        .plugin(tauri_plugin_wdio::init())
+        .plugin(tauri_plugin_wdio_webdriver::init());
+
+    builder
         .manage(AppState::default())
         .invoke_handler(tauri::generate_handler![
             api::add_corpora_to_set,
