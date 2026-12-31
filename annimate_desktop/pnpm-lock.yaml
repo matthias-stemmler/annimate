@@ -318,6 +318,12 @@ catalogs:
     '@wdio/spec-reporter':
       specifier: ^10.2.0
       version: 10.2.0
+    '@wdio/tauri-plugin':
+      specifier: ^2.0.0
+      version: 2.0.0
+    '@wdio/tauri-service':
+      specifier: ^2.0.0
+      version: 2.0.0
     '@wdio/types':
       specifier: ^10.2.0
       version: 10.2.0
@@ -524,13 +530,13 @@ importers:
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       '@rolldown/plugin-babel':
         specifier: 'catalog:'
-        version: 0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))
+        version: 0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))
       '@tailwindcss/typography':
         specifier: 'catalog:'
         version: 0.5.20(tailwindcss@4.3.5)
       '@tailwindcss/vite':
         specifier: 'catalog:'
-        version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))
+        version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))
       '@tanstack/eslint-plugin-query':
         specifier: 'catalog:'
         version: 5.109.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
@@ -557,7 +563,10 @@ importers:
         version: typescript@7.1.2
       '@vitejs/plugin-react':
         specifier: 'catalog:'
-        version: 6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))
+        version: 6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))
+      '@wdio/tauri-plugin':
+        specifier: 'catalog:'
+        version: 2.0.0(@tauri-apps/api@2.13.0)(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       babel-plugin-react-compiler:
         specifier: 'catalog:'
         version: 1.0.0
@@ -590,13 +599,13 @@ importers:
         version: 8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)
       vite:
         specifier: 'catalog:'
-        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)
       vite-plugin-svgr:
         specifier: 'catalog:'
-        version: 5.2.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))
+        version: 5.2.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))
+        version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))
 
   webdriver:
     devDependencies:
@@ -618,6 +627,9 @@ importers:
       '@wdio/spec-reporter':
         specifier: 'catalog:'
         version: 10.2.0
+      '@wdio/tauri-service':
+        specifier: 'catalog:'
+        version: 2.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       '@wdio/types':
         specifier: 'catalog:'
         version: 10.2.0
@@ -2503,6 +2515,41 @@ packages:
     resolution: {integrity: sha512-ZuA1VRKudRA3T7losHmJg36w5KudHsVWXruJn7zMVCvstMBTs4e4CV77nuwR5kR3bx21/BNmxf0yXFVC7wf7Ng==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
+  '@wdio/native-core@2.0.0':
+    resolution: {integrity: sha512-RSVcaSPh97TI/RvVSZ6N5BzrNrtmQql4ImpNEFaQBAX2sZOTyHhAelPga6aCUl30E1A+mCm/bZ4EvTFYNlwdeg==}
+    engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
+
+  '@wdio/native-spy@2.0.0':
+    resolution: {integrity: sha512-Agt6kFPRyClZMceBvokRFjuFYwHOindgxMEUxfP2ilhwbsd4OBYQ7czsUXjuJZv5Dwvv5rzP4u2QyKRMx/jtSw==}
+    engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
+
+  '@wdio/native-types@3.0.0':
+    resolution: {integrity: sha512-Ddxld/PCAEOD9pwwyXkThYTu6lqK+a8F0r1dlRHTTQgIgat6RF7XZx8r6aCfyQw5CXSJbosrdovIoInFm8IKuw==}
+    engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
+    peerDependencies:
+      '@wdio/types': ^9.33.0 || ^10.2.0
+      webdriverio: ^9.33.0 || ^10.2.0
+    peerDependenciesMeta:
+      '@wdio/types':
+        optional: true
+      webdriverio:
+        optional: true
+
+  '@wdio/native-utils@3.0.0':
+    resolution: {integrity: sha512-gq3H8hal0+nVOmMXF+cBsxcbRWK0eKslX2JCh4dxjHRYBNGgQe0p8vehFHjg7t3zzDrvowvg5GPCVMN6TUy2dQ==}
+    engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
+    peerDependencies:
+      '@wdio/logger': ^9.33.0 || ^10.2.0
+      tsx: ^4.22.4
+      webdriverio: ^9.33.0 || ^10.2.0
+    peerDependenciesMeta:
+      '@wdio/logger':
+        optional: true
+      tsx:
+        optional: true
+      webdriverio:
+        optional: true
+
   '@wdio/protocols@10.2.0':
     resolution: {integrity: sha512-HuSsvpv7hV8hbhFdlMraz7c+Bpu9O4FiKg2XdztZupj59wx0c7n7YPnZRGEY5yW3/wRt9PfqWkBI0EO81Y+Zqw==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
@@ -2554,6 +2601,24 @@ packages:
   '@wdio/spec-reporter@10.2.0':
     resolution: {integrity: sha512-RCuGXCJae/GM2ml2mB5M4yx56/nvjAvzN8cfMCF9zQnSearBOQ52fQ8qo+NSLJ/RJkjfhkTeC97CSUDrlBKo1A==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
+
+  '@wdio/tauri-plugin@2.0.0':
+    resolution: {integrity: sha512-PlhiVze8EIJX7hHMRiIg1fG6m8f6ftY2aPYbCV+/KiLDRuPk8PEWPPPvlCNpVh4zHdCnr3WUrG3CU0MBKrWq3Q==}
+    engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
+    peerDependencies:
+      '@tauri-apps/api': ^2.10.0
+
+  '@wdio/tauri-service@2.0.0':
+    resolution: {integrity: sha512-xhSxB26WwJIle9j34MICd3KtB6Sqw+0V8aLKl45y9vEKf713Qukb+tyf5G1K4yv0fhejwHdKIB/p+g/d9KovHg==}
+    engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
+    peerDependencies:
+      '@wdio/types': ^9.33.0 || ^10.2.0
+      webdriverio: ^9.33.0 || ^10.2.0
+    peerDependenciesMeta:
+      '@wdio/types':
+        optional: true
+      webdriverio:
+        optional: true
 
   '@wdio/types@10.2.0':
     resolution: {integrity: sha512-a9qwqHzf0t2ctrXs+qUEhobH/VK0PmeoErCBWdN6DRxhTP8YiXQco4wjTj1z7H4k5xwZYxMT0KC0QzN/e4B73Q==}
@@ -4177,6 +4242,10 @@ packages:
     resolution: {integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==}
     engines: {node: '>=8'}
 
+  smol-toml@1.9.1:
+    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
+    engines: {node: '>= 18'}
+
   snake-case@3.0.4:
     resolution: {integrity: sha512-LAOh4z89bGQvl9pFfNF8V146i7o7/CqFPbqzYgP+yYzDIDeS9HaNFtXABamRW+AQzEVODcvE79ljJ+8a9YSdMg==}
 
@@ -4654,6 +4723,11 @@ packages:
 
   yallist@3.1.1:
     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
+
+  yaml@2.9.1:
+    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
 
   yargs-parser@22.0.1:
     resolution: {integrity: sha512-gkUDz4TQOR0uDZku22nSnyeaCEpfoKlTKLGH1T5dpNU25rDX185GjC0y2xupfLAX0V+cxwjAoqREmh9XWqv5vQ==}
@@ -5826,7 +5900,7 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.6.0':
     optional: true
 
-  '@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))':
+  '@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))':
     dependencies:
       '@babel/core': 8.1.9
       artichokie: 0.4.6
@@ -5834,7 +5908,7 @@ snapshots:
       rolldown: 1.6.0
     optionalDependencies:
       '@babel/runtime': 7.29.20
-      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)
 
   '@rolldown/pluginutils@1.1.2': {}
 
@@ -5986,12 +6060,12 @@ snapshots:
       postcss-selector-parser: 7.2.1
       tailwindcss: 4.3.5
 
-  '@tailwindcss/vite@4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))':
+  '@tailwindcss/vite@4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))':
     dependencies:
       '@tailwindcss/node': 4.3.5
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
-      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)
 
   '@tanstack/eslint-plugin-query@5.109.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.1.2)':
     dependencies:
@@ -6364,22 +6438,22 @@ snapshots:
 
   '@ungap/structured-clone@1.4.1': {}
 
-  '@vitejs/plugin-react@6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))':
+  '@vitejs/plugin-react@6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
-      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)
     optionalDependencies:
-      '@rolldown/plugin-babel': 0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))
+      '@rolldown/plugin-babel': 0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))
       babel-plugin-react-compiler: 1.0.0
 
-  '@vitest/mocker@5.1.2(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))':
+  '@vitest/mocker@5.1.2(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.5.4
     optionalDependencies:
-      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)
 
   '@vitest/pretty-format@5.1.2':
     dependencies:
@@ -6522,6 +6596,46 @@ snapshots:
       - supports-color
       - yauzl
 
+  '@wdio/native-core@2.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+    dependencies:
+      '@wdio/native-types': 3.0.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/native-utils': 3.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      debug: 4.4.3(supports-color@8.1.1)
+      get-port: 7.2.0
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@wdio/logger'
+      - '@wdio/types'
+      - supports-color
+      - tsx
+      - webdriverio
+
+  '@wdio/native-spy@2.0.0': {}
+
+  '@wdio/native-types@3.0.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+    dependencies:
+      '@wdio/native-spy': 2.0.0
+    optionalDependencies:
+      '@wdio/types': 10.2.0
+      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+
+  '@wdio/native-utils@3.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+    dependencies:
+      '@wdio/native-types': 3.0.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      debug: 4.4.3(supports-color@8.1.1)
+      esbuild: 0.28.2
+      find-up-simple: 1.0.1
+      json5: 2.2.3
+      smol-toml: 1.9.1
+      yaml: 2.9.1
+    optionalDependencies:
+      '@wdio/logger': 10.2.0
+      tsx: 4.23.17
+      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+    transitivePeerDependencies:
+      - '@wdio/types'
+      - supports-color
+
   '@wdio/protocols@10.2.0': {}
 
   '@wdio/repl@10.2.0':
@@ -6605,6 +6719,35 @@ snapshots:
       chalk: 6.0.1
       easy-table: 1.2.0
       pretty-ms: 10.0.0
+
+  '@wdio/tauri-plugin@2.0.0(@tauri-apps/api@2.13.0)(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+    dependencies:
+      '@tauri-apps/api': 2.13.0
+      '@wdio/native-spy': 2.0.0
+      '@wdio/native-utils': 3.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+    transitivePeerDependencies:
+      - '@wdio/logger'
+      - '@wdio/types'
+      - supports-color
+      - tsx
+      - webdriverio
+
+  '@wdio/tauri-service@2.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+    dependencies:
+      '@wdio/native-core': 2.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/native-spy': 2.0.0
+      '@wdio/native-types': 3.0.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/native-utils': 3.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      debug: 4.4.3(supports-color@8.1.1)
+      get-port: 7.2.0
+      tslib: 2.9.1
+    optionalDependencies:
+      '@wdio/types': 10.2.0
+      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+    transitivePeerDependencies:
+      - '@wdio/logger'
+      - supports-color
+      - tsx
 
   '@wdio/types@10.2.0':
     dependencies:
@@ -8331,6 +8474,8 @@ snapshots:
 
   slash@3.0.0: {}
 
+  smol-toml@1.9.1: {}
+
   snake-case@3.0.4:
     dependencies:
       dot-case: 3.0.4
@@ -8642,18 +8787,18 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite-plugin-svgr@5.2.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)):
+  vite-plugin-svgr@5.2.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)):
     dependencies:
       '@rollup/pluginutils': 5.6.1
       '@svgr/core': 8.1.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)
       '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1))(supports-color@8.1.1)
-      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)
     transitivePeerDependencies:
       - rollup
       - supports-color
       - typescript
 
-  vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17):
+  vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -8667,11 +8812,12 @@ snapshots:
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
       tsx: 4.23.17
+      yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)):
+  vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17))
+      '@vitest/mocker': 5.1.2(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -8682,7 +8828,7 @@ snapshots:
       tinybench: 6.2.6
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
-      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.12
@@ -8809,6 +8955,8 @@ snapshots:
   y18n@5.0.8: {}
 
   yallist@3.1.1: {}
+
+  yaml@2.9.1: {}
 
   yargs-parser@22.0.1: {}
 

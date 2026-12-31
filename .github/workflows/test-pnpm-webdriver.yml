@@ -10,8 +10,6 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   RUSTFLAGS: --deny warnings
-  # renovate: datasource=crate versioning=semver-coerced depName=tauri-driver
-  VERSION_TAURI_DRIVER: 2.2.0
 
 jobs:
   test:
@@ -24,11 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # `windows-latest` is disabled: WebView2 Runtime 150 broke the DevTools
-        # remote debugging endpoint for elevated apps, and GitHub runners run
-        # elevated. Last working runtime was 149.0.4022.98.
-        # https://github.com/MicrosoftEdge/WebView2Feedback/issues/5640
-        os: [ubuntu-24.04]
+        os: [macos-latest, ubuntu-24.04, windows-latest]
 
     steps:
       - name: Checkout
@@ -41,7 +35,6 @@ jobs:
           sudo apt-get install -y
           libgtk-3-dev
           libwebkit2gtk-4.1-dev
-          webkit2gtk-driver
           xvfb
 
       - name: Install stable toolchain
@@ -49,16 +42,6 @@ jobs:
 
       - name: Rust cache
         uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-
-      - name: Install tauri-driver
-        run: cargo install tauri-driver@${{ env.VERSION_TAURI_DRIVER }}
-
-      - name: Install msedgedriver (Windows only)
-        if: runner.os == 'Windows'
-        run: |
-          cargo install --git https://github.com/chippers/msedgedriver-tool
-          & "$HOME/.cargo/bin/msedgedriver-tool.exe"
-          $PWD.Path >> $env:GITHUB_PATH
 
       - name: Set up mise
         uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
@@ -68,12 +51,20 @@ jobs:
       - name: Install
         run: pnpm install
 
+      # Without a D-Bus session, the app takes 30 seconds to start
       - name: Run test (Linux)
         if: runner.os == 'Linux'
-        run: xvfb-run pnpm test
+        run: dbus-run-session -- pnpm test
         working-directory: annimate_desktop/webdriver
 
-      - name: Run test (Windows)
-        if: runner.os == 'Windows'
+      - name: Run test (non-Linux)
+        if: runner.os != 'Linux'
         run: pnpm test
         working-directory: annimate_desktop/webdriver
+
+      - name: Upload app logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: webdriver-logs-${{ matrix.os }}
+          path: annimate_desktop/webdriver/logs

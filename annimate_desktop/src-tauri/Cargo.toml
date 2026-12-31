@@ -29,6 +29,8 @@ tauri-plugin-opener = { workspace = true }
 tauri-plugin-process = { workspace = true }
 tauri-plugin-single-instance = { workspace = true }
 tauri-plugin-updater = { workspace = true }
+tauri-plugin-wdio = { workspace = true, optional = true }
+tauri-plugin-wdio-webdriver = { workspace = true, optional = true }
 tauri-plugin-window-state = { workspace = true }
 tempfile = { workspace = true }
 tokio = { workspace = true }
@@ -44,3 +46,4 @@ tokio = { workspace = true, features = [
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]
+webdriver = ["dep:tauri-plugin-wdio", "dep:tauri-plugin-wdio-webdriver"]

@@ -1,3 +1,25 @@
 {
+  "app": {
+    "security": {
+      "capabilities": [
+        "default",
+        {
+          "identifier": "webdriver",
+          "description": "Capability for the WebDriver tests",
+          "windows": ["main"],
+          "permissions": [
+            "core:default",
+            "wdio:default",
+            "wdio-webdriver:default"
+          ]
+        }
+      ]
+    },
+    "withGlobalTauri": true
+  },
+  "build": {
+    "beforeBuildCommand": "pnpm build:webdriver",
+    "features": ["webdriver"]
+  },
   "version": "0.1.0"
 }
