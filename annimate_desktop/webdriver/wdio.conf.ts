@@ -76,4 +76,26 @@ export const config: WebdriverIO.Config = {
       throw new Error(`tauri build failed with exit code ${result.status}`);
     }
   },
+
+  // Each spec file quits the app in the end (see `hooks.ts`).
+  // Wait until it is gone:
+  // `@wdio/tauri-service` checks before the next spec file whether the app is
+  // still reachable, and a closing app would still count as running
+  afterSession: async () => {
+    const { hostname, port } = browser.options;
+    const deadline = Date.now() + 10000;
+
+    while (await isReachable(`http://${hostname}:${port}/status`)) {
+      if (Date.now() > deadline) {
+        throw new Error('App is still running after closing it');
+      }
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  },
 };
+
+const isReachable = (url: string): Promise<boolean> =>
+  fetch(url).then(
+    () => true,
+    () => false,
+  );
