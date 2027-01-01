@@ -304,20 +304,20 @@ catalogs:
       specifier: ^6.4.0
       version: 6.4.0
     '@wdio/cli':
-      specifier: ^10.2.0
-      version: 10.2.0
+      specifier: ^10.3.0
+      version: 10.3.0
     '@wdio/globals':
-      specifier: ^10.2.0
-      version: 10.2.0
+      specifier: ^10.3.0
+      version: 10.3.0
     '@wdio/local-runner':
-      specifier: ^10.2.0
-      version: 10.2.0
+      specifier: ^10.3.0
+      version: 10.3.0
     '@wdio/mocha-framework':
-      specifier: ^10.2.0
-      version: 10.2.0
+      specifier: ^10.3.0
+      version: 10.3.0
     '@wdio/spec-reporter':
-      specifier: ^10.2.0
-      version: 10.2.0
+      specifier: ^10.3.0
+      version: 10.3.0
     '@wdio/tauri-plugin':
       specifier: ^2.0.0
       version: 2.0.0
@@ -325,8 +325,8 @@ catalogs:
       specifier: ^2.0.0
       version: 2.0.0
     '@wdio/types':
-      specifier: ^10.2.0
-      version: 10.2.0
+      specifier: ^10.3.0
+      version: 10.3.0
     babel-plugin-react-compiler:
       specifier: ^1.0.0
       version: 1.0.0
@@ -349,8 +349,8 @@ catalogs:
       specifier: ^31.3.0
       version: 31.3.0
     lucide-react:
-      specifier: ^1.97.0
-      version: 1.97.0
+      specifier: ^1.98.0
+      version: 1.98.0
     prettier:
       specifier: ^3.10.3
       version: 3.10.3
@@ -496,7 +496,7 @@ importers:
         version: 2.1.1
       lucide-react:
         specifier: 'catalog:'
-        version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
+        version: 1.98.0(@types/react@19.3.4)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -566,7 +566,7 @@ importers:
         version: 6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.9)(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.17)(yaml@2.9.1))
       '@wdio/tauri-plugin':
         specifier: 'catalog:'
-        version: 2.0.0(@tauri-apps/api@2.13.0)(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+        version: 2.0.0(@tauri-apps/api@2.13.0)(@wdio/logger@10.3.0)(@wdio/types@10.3.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       babel-plugin-react-compiler:
         specifier: 'catalog:'
         version: 1.0.0
@@ -614,25 +614,25 @@ importers:
         version: 26.6.12
       '@wdio/cli':
         specifier: 'catalog:'
-        version: 10.2.0(@types/node@26.6.12)(bare-buffer@3.7.4)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)
+        version: 10.3.0(@types/node@26.6.12)(bare-buffer@3.7.4)(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)
       '@wdio/globals':
         specifier: 'catalog:'
-        version: 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+        version: 10.3.0(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       '@wdio/local-runner':
         specifier: 'catalog:'
-        version: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+        version: 10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       '@wdio/mocha-framework':
         specifier: 'catalog:'
-        version: 10.2.0(supports-color@8.1.1)
+        version: 10.3.0
       '@wdio/spec-reporter':
         specifier: 'catalog:'
-        version: 10.2.0
+        version: 10.3.0
       '@wdio/tauri-service':
         specifier: 'catalog:'
-        version: 2.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+        version: 2.0.0(@wdio/logger@10.3.0)(@wdio/types@10.3.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       '@wdio/types':
         specifier: 'catalog:'
-        version: 10.2.0
+        version: 10.3.0
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
@@ -1040,134 +1040,134 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@inquirer/ansi@2.1.2':
-    resolution: {integrity: sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/ansi@3.0.1':
+    resolution: {integrity: sha512-eaoeTfNA/fm/klDWxmIj4ceK4UzAZVi4q+lSF7sD+w6FuFoyaqptG5S/McsVVFmFFkPkaYQKwg8NdIEopfrOIw==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  '@inquirer/checkbox@5.3.2':
-    resolution: {integrity: sha512-UQTVHrlPwCqr2nLYXkGIAphFWKus1RawUpflWTrDZHXmo33DHFGLJIrAoyWQXcsDB9HrbZglIZdepgqUx1QP0Q==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/checkbox@7.1.0':
+    resolution: {integrity: sha512-3m8a9t3ALB/90+iFpR9PgySHk02LPOfi/4CT5KM8rN4xrb94q/jBF6N5sGSNAIwhqm9nicCbuawkjR87AEa4zQ==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/confirm@6.4.2':
-    resolution: {integrity: sha512-4vqBFW+CLfZRwfA5DHAPMvpR3KA7JEoWEpiqkQFAEKKodc60R5I4P2Cus0dKP5hQokkhzvp3plGuhqHY0gvq7A==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/confirm@8.0.3':
+    resolution: {integrity: sha512-LSs9StJTZ/hrihM3EUKFx9RxOKTRbliTAfOVjiPjURHhlM7iyaZNsyUNg2CRmZaGFMkq2enR3oNlXIbKTWjMrA==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/core@12.1.2':
-    resolution: {integrity: sha512-nKOyNA7cimSDAxFP0P4kl4cOpt1FsGghAlh/PQBoHoz4tKmg9PWhlGD2OEJMuZevR3g8X4SVNrIo7Z6iRzCC4Q==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/core@14.1.0':
+    resolution: {integrity: sha512-LzQAQm/FIdXrvNsexrOBszx+bnS91bqyrJRkSA9no4oyvHDqs3A+wsrQuVSBw5AHQ0v4xFOFhm9jpKjUPGOWsA==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/editor@5.5.1':
-    resolution: {integrity: sha512-0sUBu92CPVN9QtqqM6axDIpZV4kFwv535+GH9lhzt+jGQL9cHhcFw0aJ1HAmLI46rWC6IPnXKvjfK8hF9f/42w==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/editor@7.0.3':
+    resolution: {integrity: sha512-LrqfcCX+1+P0cXL/oS5z2ugP6kVIWMq+qmU8Fx8lNBdFYEZfXdxPOXKGJRkcucx91muPH/2WC1qtZSXGThuY4w==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/expand@5.2.2':
-    resolution: {integrity: sha512-g+PkRwHPrkmOjbdUerKg6epKEPR467Ivpu4iEFuJcVgkyXjDzVjNczC3A+nuZ6g6g01PbEb+J2CkeSXIAPKP8Q==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/expand@7.0.3':
+    resolution: {integrity: sha512-rPEdDzq6iVzoTR+8/UWRS17GnUOxFmLMY1GdHoZJcbhw82CNH5Hz3eH5iNN83DDhYVrNKBeDKE3JWzxutQ3gCg==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/external-editor@3.1.2':
-    resolution: {integrity: sha512-+wGkB+tzrQDPGUzq/lQpwEzLvFWT5brOL45NZS94G5jaiqI119RhLPartotP5Nr7z9nPGX537LgPLY4WVACykw==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/external-editor@5.0.1':
+    resolution: {integrity: sha512-LTt63wJhBuTet1Ax3vKAptVdm7Qe0ExJTAAOPxa1q4SqlUqJyDzT+a1x9Z9MBbNx/GjkKaya2o68sUHeb1x7oA==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/figures@2.1.1':
-    resolution: {integrity: sha512-63AOoKi9Wlsd1G+X5dKRg15GzN/WIEf0VghxHkcVn9JswideMlwq40qJMAO3II6JyhpDZPmi3CmVKjwOSYBAmA==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/figures@3.0.1':
+    resolution: {integrity: sha512-RxwkUHEGbVqyzwwUj3TJAZKtCkE1bLb+uh9iBIJpQMxcT2a0cS5Z5dD1IZRROHApCJbDAq3Nj6bdjcNIXHvzqQ==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  '@inquirer/input@5.2.2':
-    resolution: {integrity: sha512-/W3n9NkzbwfVKU+4wcV49WFXHJJ30+vTlcc5XRxerf/I5Y/jrjcZhfz5OKTxM27mo7iT9XCWWQk+jVRFu+UTWw==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/input@7.0.3':
+    resolution: {integrity: sha512-jjoxXIvoCfpu1yaOy9229kAiNk3Yi7XFq/rTTOhk6oIavTDwUBn9opn6rHgxOWYVT72nJttscIOdh73rmxppMA==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/number@4.3.2':
-    resolution: {integrity: sha512-syLJyI7JA8aVrP5RWvBbt1LckMQbVUXTQnX0DjuXVm7nLYZfoDK1wR8sovE3O/fB2YLrVVRGnEBWuTtX8wwuCg==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/number@6.0.3':
+    resolution: {integrity: sha512-zEerM8rM+1jk96rPecrw47VYox/+dwRVhtN4JmlGuqMXChmad3iRtlFo99MnzuVCWqFZg/pkvVHmTOIVSVkVUQ==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/password@5.3.2':
-    resolution: {integrity: sha512-xSC9tCfl9jogTm40DM9aTZn9AeOdgy1lHr05Fa+JF0VzvOS1q1nQwrLEkyJNMaBw0K3gXzckAL5w+KEwz3syvA==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/password@7.0.3':
+    resolution: {integrity: sha512-x2DLhQP1MY1LGfOuhkRMVzL3WKlWRk/a1ilW5l0235DliL67rs7LvFgkOtY4AAXBJvLEb60C9cebFMDLTNbFfA==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/prompts@8.8.2':
-    resolution: {integrity: sha512-ijlUuQW495uTQwxeRWRFMe9IcjMxenxzcWPx5xE8Q7r8sSNPyU3YZlajaohnAQLzQ4LibCFvYlS3UmnDIuhqew==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/prompts@10.0.3':
+    resolution: {integrity: sha512-B8zhbKoVUz4wktuzBvdppZg1KvODwznH2alrrx1fkQYmyoCPpueh/zcbMQRclsNCBMoPEQX3c4H4y1rOwzYWIw==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/rawlist@5.4.2':
-    resolution: {integrity: sha512-WRNOwIlXuAnedWpv+VYxNDAl0GBi+UZ01QicZWkqm08H7k4GxksCsz75AEWqTJ0hWs4Faz7KDA5GcB61QR/CUQ==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/rawlist@7.0.3':
+    resolution: {integrity: sha512-5SED7JPzZFNVC8S7APQSF0mLqN2CLGZU7P7XJ5vZqZ0OCXhUJAonHpFBs/JmwqwyI/NVXnixQTPSiQ8ZluHmRQ==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/search@4.4.2':
-    resolution: {integrity: sha512-qslHsvjJqSj9V5tr4cf64opmHX8MwPt2lmBXwZOFsHp/0touJRWfnrauGdZyMKdw4nZUfZ/CWDokVURxWDz2Uw==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/search@6.1.0':
+    resolution: {integrity: sha512-JhUBHy92MCpkdA6sQdzELgbmXqfVDXiWBA5AA9bksF5ajSob9Y/hpSl76xWZaytzhQpuPok79a4aSn/xw3OMtg==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/select@5.3.2':
-    resolution: {integrity: sha512-Qr0NmSK4s0iAhPqTh8vOQOzotgilsQAAHUAJ6mR/NYp9sQjUaz384KoV9XriovyALHPcjoVJq6AbLFvAXdBhLQ==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/select@7.1.0':
+    resolution: {integrity: sha512-VH2ag9ydjYIoA1JWvN0m4uXyTdySbKVu/VA29Kc1j7ZlKkUROMG2zowwSn6k3Uf3gdo3WrXeWhsZxF5mETEI5Q==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
 
-  '@inquirer/type@4.3.2':
-    resolution: {integrity: sha512-8qv52TJcz1pUvUcZ4VFJ2xSQQEI3DVbCUJFfVORQ6qAqgb8XaUuNZaZ6ET3D8p9ZBv2dWvNAKPamXNYk+o2vig==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  '@inquirer/type@5.1.1':
+    resolution: {integrity: sha512-dQWr4BCYf9CUXaYcEdJX79mMFvZpykBtTtXl21CPHA649ZbSnspuTx+JZ3AFmsniYDiQUqmznX9vN0JEBcgXRg==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
@@ -2212,9 +2212,6 @@ packages:
   '@types/sinonjs__fake-timers@15.0.1':
     resolution: {integrity: sha512-Ko2tjWJq8oozHzHV+reuvS5KYIRAokHnGbDwGh/J64LntgpbuylF74ipEL24HCyRjf9FOlBiBHWBR1RlVKsI1w==}
 
-  '@types/split2@4.2.3':
-    resolution: {integrity: sha512-59OXIlfUsi2k++H6CHgUQKEb2HKRokUA39HY1i1dS8/AIcqVjtAAFdf8u+HxTWK/4FUHMJQlKSZ4I6irCBJ1Zw==}
-
   '@types/stack-utils@2.0.3':
     resolution: {integrity: sha512-9aEbYZ3TbYMznPdcdr3SmIrLXwC/AKZXQeCf9Pgao5CKb8CyHuEX5jzWPTkvregvhRJHcpRO6BFoGW9ycaOkYw==}
 
@@ -2479,40 +2476,40 @@ packages:
   '@vitest/utils@5.1.2':
     resolution: {integrity: sha512-SledZ6XVTrtJlEs3ecDbuFWddjmc4QFCs1biOOaLjZGn6EHRwZuTJxgRN8KjHEb6a79XRIEdH9BtbFFXVelQKQ==}
 
-  '@wdio/cli@10.2.0':
-    resolution: {integrity: sha512-LYF/9FTU1XnigccIziOB7t8o4D37dS1nLluv4joOfja+O+Jko7x5n7gHbl9WlZGoaDsew/tl74TrG9YR3uXT+g==}
+  '@wdio/cli@10.3.0':
+    resolution: {integrity: sha512-IAKB6fMMmZHdvukCKoG8sGjeWg65+WZy2RJJhEw4NfpyS5Nq5c1mCDxT7Z1c2rShgZqkeyy99F021b0hE+HPMw==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
     hasBin: true
 
-  '@wdio/config@10.2.0':
-    resolution: {integrity: sha512-dCsMVpgmyL8fLRQVcxVyYXBG/pgtJeY897+LUxU/Vw+JvJOV2iTycHn5xUD5EehbNsstfxgJwkLCVunhJcbXdg==}
+  '@wdio/config@10.3.0':
+    resolution: {integrity: sha512-OBAzkfHDv9yOtzvm+oSFVLBVxYBBDeRe0/Gjn1n/grBK5dO++R0aqTYZKfbgLbR8D+X1zx8mBYe25oOUPALI6Q==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
-  '@wdio/display-server@10.2.0':
-    resolution: {integrity: sha512-Y6o6T5Fafo9i2gv4BeCoNLLcJrlL4LsK+/GicWzuATMclFlmA4DxGFUCQSAH33NWaTL1aoJ6qQZ6kMqIGCEnKQ==}
+  '@wdio/display-server@10.3.0':
+    resolution: {integrity: sha512-r2SR+MZsjT14wvEoAxLXA86BCYPypx6BwJbMv+TYhIW5VhucWg3rX2UDIUyp+X18oQ87bUS9QKXfustVp47pdg==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
-  '@wdio/dot-reporter@10.2.0':
-    resolution: {integrity: sha512-/cfaIAXBOdTIuQJNxAspjCso7WH+5ULh2dMByreF7L1lrfrN18ce7d5jvONmCttJuR+PBt1TkkFBP2nDP9cDgg==}
+  '@wdio/dot-reporter@10.3.0':
+    resolution: {integrity: sha512-E3s5Gy7IV6Cs4lUsZtkMJ29oTFu9NMkVhfki0WpHEeHx/7CQd/tnKzjBM1BIXTXv8X3DJUVwxqHIPx63heg5ww==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
-  '@wdio/globals@10.2.0':
-    resolution: {integrity: sha512-HYjfWeR4ANwDMIzYzW5nYvhq/TP9mIqH/D+vvddN9Ax2fzfBG1LJ686CFXbH9Kh/Crz9zTXL+JGkA+tJOYC0/Q==}
+  '@wdio/globals@10.3.0':
+    resolution: {integrity: sha512-SjDXGNd/x/24VRZzKHyTwekzH9iIBIoRCIaorkf1Cp0AbeY384VZC+Ek9gX78JoxgWqnDBJ77Psu5UFA9GS58A==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
     peerDependencies:
       expect-webdriverio: ^8.0.0
       webdriverio: ^10.0.0
 
-  '@wdio/local-runner@10.2.0':
-    resolution: {integrity: sha512-Ce8k+B0TulUzi/EkTmr2TXlTce2InLw6oRifdD63Q9bJevJaXf3TM/9r6yM/mE453TokiGfZ4uOGdRi1WrM3IQ==}
+  '@wdio/local-runner@10.3.0':
+    resolution: {integrity: sha512-wgsVaGtoPkmbujvPLEq+aTLsuXuvaxkCCpjXk9IgColxCFkYPdhvysrYndydbCcPOAXGPSrN2eKBJLt9xyF4bg==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
-  '@wdio/logger@10.2.0':
-    resolution: {integrity: sha512-C7qpFSA+Zuu/6xbx+ALoEeOiyIWlD02/Llb8ufjypCOpe9rAy77JgAHeQlKYWg7aitRQRt7aG2oeix0mNhTk5A==}
+  '@wdio/logger@10.3.0':
+    resolution: {integrity: sha512-BBXWCtmSSpHCs9BJ8mDt+6GnolQ0nZjgWb8DceXLNHpYIA5kZFBRV06rsAD0FP+Ue11I9Cjp/ePuifQSR06Eow==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
-  '@wdio/mocha-framework@10.2.0':
-    resolution: {integrity: sha512-ZuA1VRKudRA3T7losHmJg36w5KudHsVWXruJn7zMVCvstMBTs4e4CV77nuwR5kR3bx21/BNmxf0yXFVC7wf7Ng==}
+  '@wdio/mocha-framework@10.3.0':
+    resolution: {integrity: sha512-S45YO2frTtDXoKVW9WOTRAHgUraJFrmcn1hblCfTpK2Wdm0URtr8kEfi4hJJMeKAEBJCp7r9fRmHON0UCwjk5w==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
   '@wdio/native-core@2.0.0':
@@ -2550,27 +2547,27 @@ packages:
       webdriverio:
         optional: true
 
-  '@wdio/protocols@10.2.0':
-    resolution: {integrity: sha512-HuSsvpv7hV8hbhFdlMraz7c+Bpu9O4FiKg2XdztZupj59wx0c7n7YPnZRGEY5yW3/wRt9PfqWkBI0EO81Y+Zqw==}
+  '@wdio/protocols@10.3.0':
+    resolution: {integrity: sha512-/fRxVpYC+xrdcO3Is7G/7DIzfLDminxdkyP8lyhM+Jb9yES4fzlc+/p+Z5sjFzbubCeOWBJl14adPiymVesHTQ==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
-  '@wdio/repl@10.2.0':
-    resolution: {integrity: sha512-bVx6C9c1LgAzOyWevg796NwghExw28oPLp0NlfYGc0gErxO8wtpvLJGwCYLXQ/V372b2en5H4OZ05QXoGmXOWw==}
+  '@wdio/repl@10.3.0':
+    resolution: {integrity: sha512-UBDm004y6ahUPwYJkJHvmQuwY9bPOIS3QVsMhsDV+/DFDpLP6a+KVwihnsf/hD3R3o4rZ5U44PGWI83p8Qlq4w==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
-  '@wdio/reporter@10.2.0':
-    resolution: {integrity: sha512-Cd3b9F3uUKEjICh9ClCJZ6x7MNcA5lX9GquylAtAwcSaJ1qmL0P2plVwRexyhybA9TM6sXWAe+0UK9kAS3SDVw==}
+  '@wdio/reporter@10.3.0':
+    resolution: {integrity: sha512-9yX434zcjYr64qRxKo5Ax8nHo3N1wnrlfUrf6KYQ0EuH8hNfhSd2d5cyVaj/YjYBfPy53zZKL6WKmd/S8PfkNw==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
-  '@wdio/runner@10.2.0':
-    resolution: {integrity: sha512-By72HtgEhr4IlRPSyV78r+2z3QxF7Fbp7r0kfOLoLUwhXHR4RJIYA6nu5jYh4lHjV2NduhrKqnIiRJ1YPnTu+g==}
+  '@wdio/runner@10.3.0':
+    resolution: {integrity: sha512-b+2qaUpb0Pq2E+xIkf7FFcx8rXU2N6AbTohpFOtq03wMMgNv+EgLXkkQiOJQhFbAwiDcSUVZNSwlFZVtTcAE1A==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
     peerDependencies:
       expect-webdriverio: ^8.0.0
       webdriverio: ^10.0.0
 
-  '@wdio/session@10.2.0':
-    resolution: {integrity: sha512-bI3JTbSTxuUpvl0toJ6x4LYiEi6onlvNw/hkZYPe7X6TB1iP+mxhvOwDTcH4Y9Dh8J4mdohkZoDPn4fMfhkHoQ==}
+  '@wdio/session@10.3.0':
+    resolution: {integrity: sha512-czZTWVcChh3y4qQViqxCoDDmkUN2PTDAG5PrPgOQS1yVhVhKtiGw6Eh2yho2VFAunLY+zg4PJlbflkJ3VVS77Q==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
     hasBin: true
     peerDependencies:
@@ -2592,14 +2589,14 @@ packages:
       tsx:
         optional: true
 
-  '@wdio/snapshot@10.2.0':
-    resolution: {integrity: sha512-h582ogFJZZ1hvqPha05efQ9uf7BGDD9bArFaxGY3OB9slMF5fbmkkoIw/Xo4U0HBzZ6xA7JTpD76Nq0LH6QfNg==}
+  '@wdio/snapshot@10.3.0':
+    resolution: {integrity: sha512-pfAJnY91kKwPTllKlRWDqTbx6vcY/FEG1P/00ZUzy28HAzs9l70rlmP8pvu1Iy4iZWLLo2rSsdOCSLMsh1UhsA==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
     peerDependencies:
       webdriverio: ^10.0.0
 
-  '@wdio/spec-reporter@10.2.0':
-    resolution: {integrity: sha512-RCuGXCJae/GM2ml2mB5M4yx56/nvjAvzN8cfMCF9zQnSearBOQ52fQ8qo+NSLJ/RJkjfhkTeC97CSUDrlBKo1A==}
+  '@wdio/spec-reporter@10.3.0':
+    resolution: {integrity: sha512-nRVInf/GQmREF4DOTYlsvRcZQYJic1gPZKoH2V8rTecvsWaw0qZWuZwICrrwGU8gUxbp/aiJH+g4vj6tyb2gSw==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
   '@wdio/tauri-plugin@2.0.0':
@@ -2620,12 +2617,12 @@ packages:
       webdriverio:
         optional: true
 
-  '@wdio/types@10.2.0':
-    resolution: {integrity: sha512-a9qwqHzf0t2ctrXs+qUEhobH/VK0PmeoErCBWdN6DRxhTP8YiXQco4wjTj1z7H4k5xwZYxMT0KC0QzN/e4B73Q==}
+  '@wdio/types@10.3.0':
+    resolution: {integrity: sha512-P6V5+MDl38XPwHC3Lh5mMksf4nQEc/t3lf9D79AFE7KoO/I+IT56/qpbYFO9Mva0gVtoogk56H4S5CXJXKBj8w==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
-  '@wdio/utils@10.2.0':
-    resolution: {integrity: sha512-C4ok/WatCBV3gHmIYGjj4Aa43tQTD53eTFs3okpKxuc1wmFy/1zDFOYLDjeTq4xSFygoRBI+ZMyc9LBEiok3ng==}
+  '@wdio/utils@10.3.0':
+    resolution: {integrity: sha512-V2CadqjeaYaaicjZw4jU4pSxYpbJKlvkhkgSGj01RTKne23fI51ZeSTYebP45JtSqqVJth8bGyaDs5UYEiDJFA==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
   '@zip.js/zip.js@2.31.0':
@@ -2841,9 +2838,6 @@ packages:
   character-reference-invalid@2.0.1:
     resolution: {integrity: sha512-iBZ4F4wRbyORVsu0jPV7gXkOsGYjGHPmAyv+HiHG8gi5PtC9KI2j1+v8/tlibRvjoWX027ypmG/n0HtO5t7unw==}
 
-  chardet@2.2.3:
-    resolution: {integrity: sha512-UB6D/2JZKb4nm80yAIxutimuzzAVbujZSxxjMHhNI3OlLItLAfbiBat/ueMage7BPXDeif9GEf36B5XJaULCrg==}
-
   cheerio-select@2.1.0:
     resolution: {integrity: sha512-9v9kG0LvzrlcungtnJtpGNxY+fzECQKhK4EGJX2vByejiMX84MFNQw4UxPJl3bFbTMw+Dfs37XaIkCwTZfLh4g==}
 
@@ -2896,10 +2890,6 @@ packages:
     resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
     engines: {node: '>=22.12.0'}
 
-  commander@9.5.0:
-    resolution: {integrity: sha512-KRs7WVDKg86PWiuAqhDrAQnTXZKraVcCc6vFdL14qrZ/DcWwuRo7VoiYXalXO7S5GKpqYiVEwCbgFDfxNHKJBQ==}
-    engines: {node: ^12.20.0 || >=14}
-
   compress-commons@7.0.1:
     resolution: {integrity: sha512-g0S8KAD8qf4+V//pr3BfB1aBnARLXNz2Gx+jmHU0LEriUuoQUOPOulVquHKTJ8+EAIIO7fhseNDr9wK5Q9FKBQ==}
     engines: {node: '>=18'}
@@ -2931,14 +2921,18 @@ packages:
     resolution: {integrity: sha512-IBWsY8xznyQrcHn8h4bC8/4ErNke5elzgG8GcqF4RFPw6aHkWWRc7Tgw6upjaTX/CT/yQgqYENkxYsTYN+hW2g==}
     engines: {node: '>=18'}
 
-  create-wdio@10.2.0:
-    resolution: {integrity: sha512-7o/7ACH3qI62HA1d4+7tFL1cZ55xeiT08v4HJoYOVktqA7Pxgnqti00aHGr1Z9b9tS+n0RlXJYGto/mgnOMsIw==}
+  create-wdio@10.3.0:
+    resolution: {integrity: sha512-M6+Qr44Mm5dks3YcejedZyu7R6EX6ihTJ9PA94/ctfchty8K5no1HkrGw+r5HDw2tR6apkecBEMVdiIBbo4l/Q==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
     hasBin: true
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
+
+  cross-spawn@8.0.0:
+    resolution: {integrity: sha512-2/KkEzBTPqb9q9+cS43hbAmkAeD9WDSNAwXbwJz4bRbntJnMpFamzCCDfhzgGIp8HnZ8dkSmhPpcHGWTGlqd3g==}
+    engines: {node: '>=22.13.0'}
 
   css-select@5.2.2:
     resolution: {integrity: sha512-TizTzUddG/xYLA3NXodFM0fSbNizXjOKhqiQQwvhlspadZokn1KDy0NZFS0wuEubIYAV5/c1/lAr0TaaFXEXzw==}
@@ -2973,10 +2967,6 @@ packages:
     resolution: {integrity: sha512-G7Cqgaelq68XHJNGlZ7lrNQyhZGsFqpwtGFexqUv4IQdjKoSYF7ipZ9UuTJZUSQXFj/XaoBLuEVIVqr8EJngEQ==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  decamelize@7.0.0:
-    resolution: {integrity: sha512-uT/0KzZIx9u4b5vW3HLWtSYwjLTuY2QFVY3xNmfXXUmTqnfgzfT8DEA2gY93go5sXEjnbqP66KcURdVxm0rDXA==}
-    engines: {node: '>=22'}
-
   decimal.js@10.6.0:
     resolution: {integrity: sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==}
 
@@ -2986,8 +2976,8 @@ packages:
   deep-is@0.1.4:
     resolution: {integrity: sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ==}
 
-  deepmerge-ts@8.0.3:
-    resolution: {integrity: sha512-akKjGyLp+T+3Qri8/wwvjtQl6AeQFd2Md9+N0l3Qn0Mf1YjM4GtruoE8ZuF8/KEH1dQJN905XhEFTDd9yAuF/Q==}
+  deepmerge-ts@9.0.0:
+    resolution: {integrity: sha512-7BQ3Z4lRn/RnUaMYFEr8o8kwpebOwNM/LApISRI8KQSlQ+ofj7oUh0jp4gYOC1sLI/Oy3b9vgAoJ4CeabWtpWQ==}
     engines: {node: '>=16.9.0'}
 
   defaults@1.0.4:
@@ -3006,6 +2996,9 @@ packages:
 
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
+
+  diff@10.0.1:
+    resolution: {integrity: sha512-fWUzbsVHDNoW/++dd0s3nrRiidk2uU12VJYV+km5D1KrDmYeBytG2aNcdHQqB/M2dHGBtrKAV2/sFVCvk1392w==}
 
   diff@9.0.0:
     resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
@@ -3029,11 +3022,6 @@ packages:
 
   dot-case@3.0.4:
     resolution: {integrity: sha512-Kv5nKlh6yRrdrGvxeJ2e5y2eRUpkUosIW4A2AS38zwSz27zu7ufDwQPi5Jhs3XAlGNetl3bmnGhQsMtkKJnj3w==}
-
-  dotenv@18.0.10:
-    resolution: {integrity: sha512-89FAA1xchzK2mxVWdr5F/0rldwiueXs6zJM86rO66EzekR1iBdiXRthyG+m5GvkJaFH3C2LESzamTkgndmLT2A==}
-    engines: {node: '>=12'}
-    hasBin: true
 
   easy-table@1.2.0:
     resolution: {integrity: sha512-OFzVOv03YpvtcWGe5AayU5G2hgybsg3iqA6drU8UaoZyB9jLGMTrz9+asnLp/E+6qPh88yEI1gvyZFZ41dmgww==}
@@ -3296,11 +3284,12 @@ packages:
     resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
     engines: {node: 18 || 20 || >=22}
 
+  glob@15.0.20:
+    resolution: {integrity: sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==}
+    engines: {node: 20 || >=22}
+
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
-
-  grapheme-splitter@1.0.4:
-    resolution: {integrity: sha512-bzh50DW9kTPM00T8y4o8vQg89Di9oLJVLW/KaOGIXJWP/iqCN6WKYkbNOF04vFLJhwcpYUh9ydh/+5vpOqV4YQ==}
 
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
@@ -3366,10 +3355,6 @@ packages:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
     engines: {node: '>=0.10.0'}
 
-  iconv-lite@0.7.4:
-    resolution: {integrity: sha512-JIWRI772uq3lLY2dGXobofJrNapseScFiTWtnDpC4PP+QnoFjP6AFx0xgTofV5NWnK8U3ZxapTj7HV6jOumurA==}
-    engines: {node: '>=0.10.0'}
-
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
 
@@ -3410,9 +3395,9 @@ packages:
   inline-style-parser@0.2.11:
     resolution: {integrity: sha512-3/nbHFzf1mNvNFGNHTRcBzNfoWCn6m388jFVDIn3clSp09NRhvN51skXZ7En4CFL2VuJQOseuBHiWdm8JHuaww==}
 
-  inquirer@14.3.2:
-    resolution: {integrity: sha512-zT+IOdstUNUSvDyLXuDOIPGsqUQt4Wj5HFt46uQ7U2KoyO5uGQwkYYy00fdf9MhWwUceul5mbDEqxQrrzajIOQ==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+  inquirer@16.0.3:
+    resolution: {integrity: sha512-+3k3Wfvau2ZLTH3VCxybWAfTGQD0hXHDl9CI+YHPXLNxWMI4KAfhsNtayM8nTkMEvwqJgkW5jJ4ZsNA5T/R1sw==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
@@ -3645,15 +3630,6 @@ packages:
   lodash.clonedeep@4.5.0:
     resolution: {integrity: sha512-H5ZhCF25riFd9uB5UCkVKo61m3S/xZk1x4wA6yp/L3RFP6Z/eHH1ymQcGLo7J3GMPfm0V/7m1tryHuGVxpqEBQ==}
 
-  lodash.flattendeep@4.4.0:
-    resolution: {integrity: sha512-uHaJFihxmJcEX3kT4I23ABqKKalJ/zDrDg0lsFtc1h+3uw49SIJ5beyhx5ExVRti3AvKoOJngIj7xz3oylPdWQ==}
-
-  lodash.pickby@4.6.0:
-    resolution: {integrity: sha512-AZV+GsS/6ckvPOVQPXSiFFacKvKB4kOQu6ynt9wz0F3LO4R9Ij4K1ddYsIytDpSgLz88JHd9P+oaLeej5/Sl7Q==}
-
-  lodash.union@4.6.0:
-    resolution: {integrity: sha512-c4pB2CdGrGdjMKYLA+XiRDO7Y0PRQbm/Gzg8qMj+QH+pFVAoTp5sBpO0odL3FjoPCGjK96p6qsP+yQoiLoOBcw==}
-
   loglevel-plugin-prefix@0.8.4:
     resolution: {integrity: sha512-WpG9CcFAOjz/FtNht+QJeGpvVl/cdR6P0z6OcXSkr8wFJOsV2GRj2j10JLfjuA4aYkcKCNIEqRGCyTife9R8/g==}
 
@@ -3674,8 +3650,8 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lucide-react@1.97.0:
-    resolution: {integrity: sha512-2rQUrjTLA4C1kz0u7cG1TqnO01Ys80NhLFv0USPCGLTRc3O4gUkkYuePkyoxC1dxNpx05OiWggv76Wzm1GG5Pw==}
+  lucide-react@1.98.0:
+    resolution: {integrity: sha512-jqgXiyPvRkzU3rubWiLkUdxKnpbqINIL7CEFJVgky/uXlGtWDwKNkWsDgFF06ZrLmOSSDoQoxDkt/VtMtnk1xQ==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -3784,6 +3760,10 @@ packages:
     resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
     engines: {node: 20 || >=22}
 
+  minimatch@11.0.31:
+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
+    engines: {node: 20 || >=22}
+
   minipass@7.1.3:
     resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
     engines: {node: '>=16 || 14 >=14.17'}
@@ -3803,9 +3783,9 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  mute-stream@3.0.0:
-    resolution: {integrity: sha512-dkEJPVvun4FryqBmZ5KhDo0K9iDXAwn08tMLDinNdRBNPcYEDiWYysLcc6k3mjTMlbP9KyylvRpd4wFtwrT9rw==}
-    engines: {node: ^20.17.0 || >=22.9.0}
+  mute-stream@4.0.0:
+    resolution: {integrity: sha512-gSrprq0fJ3EiOErzjdIZrjysVVmJ4uu1QWfCDss5LypA5OXvrMje5Ym5z6V6RLyJ2eF87lasX7t6a0AnFvZblg==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
   nanoid@3.3.20:
     resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
@@ -3920,6 +3900,10 @@ packages:
   path-scurry@3.0.3:
     resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
     engines: {node: 18 || 20 || >=22}
+
+  path-scurry@4.1.8:
+    resolution: {integrity: sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==}
+    engines: {node: 20 || >=22}
 
   path-type@4.0.0:
     resolution: {integrity: sha512-gDKb8aZMDeD/tZWs9P6+q0J9Mwkdl6xMV8TjnGP3qJVJ06bdMgkbBlLU8IdfOsIsFz2BW1rNVT3XuNEl8zPAvw==}
@@ -4271,20 +4255,12 @@ packages:
   spdx-license-ids@3.0.24:
     resolution: {integrity: sha512-cLS9TtWkIQFyLkJ3/5aFQAOHOSKTlOs/7WDut/XPSdjom1fJhUdkepeJAKXa9Y05+FabHd0sti+Et559vDtkpQ==}
 
-  split2@4.2.0:
-    resolution: {integrity: sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==}
-    engines: {node: '>= 10.x'}
-
   stack-utils@2.0.6:
     resolution: {integrity: sha512-XlkWvfIm6RmsWtNJx+uqtKLS8eqFbxUg0ZzLXqY0caEy9l7hruX8IpiDnjsLavoBgqCCR71TqWO8MaXYheJ3RQ==}
     engines: {node: '>=10'}
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
-
-  stream-buffers@3.0.3:
-    resolution: {integrity: sha512-pqMqwQCso0PBJt2PQmDO0cFj0lyqmiwOMiMSkVtRokl7e+ZTRYgDHKnuZNbqjiJXgsg4nuqtD/zxuo9KqTp0Yw==}
-    engines: {node: '>= 0.10.0'}
 
   streamx@2.28.1:
     resolution: {integrity: sha512-zEzXb0s5Cds7tqMH6rhZ05lcJydCWiQPEwiNngVqzsxCc962vLY4Uw+mW7od8kDH258k2Uz/JrOkdIAAhSh9VA==}
@@ -4427,6 +4403,10 @@ packages:
   type-fest@5.10.0:
     resolution: {integrity: sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA==}
     engines: {node: '>=20'}
+
+  type-fest@6.0.3:
+    resolution: {integrity: sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ==}
+    engines: {node: '>=22'}
 
   typescript-eslint@8.79.0:
     resolution: {integrity: sha512-X0NgCgaj+3dIQieK/Z0d2ws/eHkrl81d6hNgjuSwh5ELU83MVDxhmwsrzgd2o5cVdKNq2FuWRgcbBT83tfsUEQ==}
@@ -4630,20 +4610,15 @@ packages:
     resolution: {integrity: sha512-4Nsy8K5Tr6SPDH9jhKJOHf7ChDrc1zufZTVSF7x72hwuEXBqxqk9G6cK+K2NRUtB3iELRJqjXb4JPDMBjMTl2Q==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  wait-port@1.1.0:
-    resolution: {integrity: sha512-3e04qkoN3LxTMLakdqeWth8nih8usyg+sf1Bgdf9wwUkp05iuK1eSY/QpLvscT/+F/gA89+LpUmmgBtesbqI2Q==}
-    engines: {node: '>=10'}
-    hasBin: true
-
   wcwidth@1.0.1:
     resolution: {integrity: sha512-XHPEwS0q6TaxcvG85+8EYkbiCux2XtWG2mkc47Ng2A77BQu9+DqIOJldST4HgPkuea7dvKSj5VgX3P1d4rW8Tg==}
 
-  webdriver@10.2.0:
-    resolution: {integrity: sha512-RV2+j+CAgJgJb59QliIqMik2DmP4l9dW38tDSmzWdilonCAxM5fKZAydpBt6CNlToG0jqpZ9nL3Mo6YnQh/xqw==}
+  webdriver@10.3.0:
+    resolution: {integrity: sha512-WGepZcxSEGYOCM8Zx5Yfmmb7d0VBh443wqClrMso2O+fmQ+BKjzbdIL2h8ngtPurvS6uhLFghAqIkbojjljeQA==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
 
-  webdriverio@10.2.0:
-    resolution: {integrity: sha512-efmXasjo/+tWN+C5HCqsaPIJDJLH7smua1aeizL/DoEDg7f4YYVLgD9Zhav9DYrrouag9C04Mmj6bo6a2KA3hA==}
+  webdriverio@10.3.0:
+    resolution: {integrity: sha512-uegfCFXdu2wbef6Yi7dWYV8yX/NfhomP6l2RzjzBFCcDQAqJKWZ/4JmTpKYUhG6cQd7SNE8vlylUeM7kFa+Oww==}
     engines: {node: '>=22.23.4 <23 || >=24.22.1 <25 || >=26.12.1'}
     peerDependencies:
       puppeteer-core: '>=24 <26'
@@ -5156,123 +5131,120 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@inquirer/ansi@2.1.2': {}
+  '@inquirer/ansi@3.0.1': {}
 
-  '@inquirer/checkbox@5.3.2(@types/node@26.6.12)':
+  '@inquirer/checkbox@7.1.0(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/ansi': 3.0.1
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/figures': 3.0.1
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/confirm@6.4.2(@types/node@26.6.12)':
+  '@inquirer/confirm@8.0.3(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/core@12.1.2(@types/node@26.6.12)':
+  '@inquirer/core@14.1.0(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/ansi': 2.1.2
-      '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/ansi': 3.0.1
+      '@inquirer/figures': 3.0.1
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.4
-      mute-stream: 3.0.0
+      mute-stream: 4.0.0
       signal-exit: 4.1.0
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/editor@5.5.1(@types/node@26.6.12)':
+  '@inquirer/editor@7.0.3(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/external-editor': 3.1.2(@types/node@26.6.12)
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/external-editor': 5.0.1(@types/node@26.6.12)
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/expand@5.2.2(@types/node@26.6.12)':
+  '@inquirer/expand@7.0.3(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/external-editor@3.1.2(@types/node@26.6.12)':
-    dependencies:
-      chardet: 2.2.3
-      iconv-lite: 0.7.4
+  '@inquirer/external-editor@5.0.1(@types/node@26.6.12)':
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/figures@2.1.1': {}
+  '@inquirer/figures@3.0.1': {}
 
-  '@inquirer/input@5.2.2(@types/node@26.6.12)':
+  '@inquirer/input@7.0.3(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/number@4.3.2(@types/node@26.6.12)':
+  '@inquirer/number@6.0.3(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/password@5.3.2(@types/node@26.6.12)':
+  '@inquirer/password@7.0.3(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/ansi': 3.0.1
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/prompts@8.8.2(@types/node@26.6.12)':
+  '@inquirer/prompts@10.0.3(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/checkbox': 5.3.2(@types/node@26.6.12)
-      '@inquirer/confirm': 6.4.2(@types/node@26.6.12)
-      '@inquirer/editor': 5.5.1(@types/node@26.6.12)
-      '@inquirer/expand': 5.2.2(@types/node@26.6.12)
-      '@inquirer/input': 5.2.2(@types/node@26.6.12)
-      '@inquirer/number': 4.3.2(@types/node@26.6.12)
-      '@inquirer/password': 5.3.2(@types/node@26.6.12)
-      '@inquirer/rawlist': 5.4.2(@types/node@26.6.12)
-      '@inquirer/search': 4.4.2(@types/node@26.6.12)
-      '@inquirer/select': 5.3.2(@types/node@26.6.12)
+      '@inquirer/checkbox': 7.1.0(@types/node@26.6.12)
+      '@inquirer/confirm': 8.0.3(@types/node@26.6.12)
+      '@inquirer/editor': 7.0.3(@types/node@26.6.12)
+      '@inquirer/expand': 7.0.3(@types/node@26.6.12)
+      '@inquirer/input': 7.0.3(@types/node@26.6.12)
+      '@inquirer/number': 6.0.3(@types/node@26.6.12)
+      '@inquirer/password': 7.0.3(@types/node@26.6.12)
+      '@inquirer/rawlist': 7.0.3(@types/node@26.6.12)
+      '@inquirer/search': 6.1.0(@types/node@26.6.12)
+      '@inquirer/select': 7.1.0(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/rawlist@5.4.2(@types/node@26.6.12)':
+  '@inquirer/rawlist@7.0.3(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/search@4.4.2(@types/node@26.6.12)':
+  '@inquirer/search@6.1.0(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/figures': 3.0.1
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/select@5.3.2(@types/node@26.6.12)':
+  '@inquirer/select@7.1.0(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      '@inquirer/ansi': 3.0.1
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/figures': 3.0.1
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@inquirer/type@4.3.2(@types/node@26.6.12)':
+  '@inquirer/type@5.1.1(@types/node@26.6.12)':
     optionalDependencies:
       '@types/node': 26.6.12
 
@@ -6246,10 +6218,6 @@ snapshots:
 
   '@types/sinonjs__fake-timers@15.0.1': {}
 
-  '@types/split2@4.2.3':
-    dependencies:
-      '@types/node': 26.6.12
-
   '@types/stack-utils@2.0.3': {}
 
   '@types/unist@2.0.11': {}
@@ -6474,29 +6442,25 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.1
 
-  '@wdio/cli@10.2.0(@types/node@26.6.12)(bare-buffer@3.7.4)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)':
+  '@wdio/cli@10.3.0(@types/node@26.6.12)(bare-buffer@3.7.4)(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)':
     dependencies:
       '@vitest/snapshot': 5.1.2
-      '@wdio/config': 10.2.0(supports-color@8.1.1)
-      '@wdio/globals': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
-      '@wdio/logger': 10.2.0
-      '@wdio/protocols': 10.2.0
-      '@wdio/session': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
-      '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(supports-color@8.1.1)
+      '@wdio/config': 10.3.0
+      '@wdio/globals': 10.3.0(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/logger': 10.3.0
+      '@wdio/protocols': 10.3.0
+      '@wdio/session': 10.3.0(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/types': 10.3.0
+      '@wdio/utils': 10.3.0
       async-exit-hook: 2.0.1
       chalk: 6.0.1
       chokidar: 6.0.1
-      create-wdio: 10.2.0(@types/node@26.6.12)
-      dotenv: 18.0.10
+      create-wdio: 10.3.0(@types/node@26.6.12)
       import-meta-resolve: 4.2.0
-      lodash.flattendeep: 4.4.0
-      lodash.pickby: 4.6.0
-      lodash.union: 4.6.0
       minimatch: 11.0.30
       read-package-up: 12.0.0
       tsx: 4.23.17
-      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+      webdriverio: 10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)
       yargs: 18.2.1
     transitivePeerDependencies:
       - '@types/node'
@@ -6515,49 +6479,45 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  '@wdio/config@10.2.0(supports-color@8.1.1)':
+  '@wdio/config@10.3.0':
     dependencies:
-      '@wdio/logger': 10.2.0
-      '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(supports-color@8.1.1)
-      deepmerge-ts: 8.0.3
-      glob: 14.0.9
+      '@wdio/logger': 10.3.0
+      '@wdio/types': 10.3.0
+      '@wdio/utils': 10.3.0
+      deepmerge-ts: 9.0.0
+      glob: 15.0.20
       import-meta-resolve: 4.2.0
       jiti: 2.7.0
     transitivePeerDependencies:
       - proxy-agent
-      - supports-color
       - yauzl
 
-  '@wdio/display-server@10.2.0':
+  '@wdio/display-server@10.3.0':
     dependencies:
-      '@wdio/logger': 10.2.0
-      '@wdio/types': 10.2.0
+      '@wdio/logger': 10.3.0
+      '@wdio/types': 10.3.0
 
-  '@wdio/dot-reporter@10.2.0':
+  '@wdio/dot-reporter@10.3.0':
     dependencies:
-      '@wdio/reporter': 10.2.0
-      '@wdio/types': 10.2.0
+      '@wdio/reporter': 10.3.0
+      '@wdio/types': 10.3.0
       chalk: 6.0.1
 
-  '@wdio/globals@10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+  '@wdio/globals@10.3.0(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
     dependencies:
-      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
-      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+      expect-webdriverio: 8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      webdriverio: 10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)
 
-  '@wdio/local-runner@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+  '@wdio/local-runner@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
     dependencies:
       '@types/node': 22.20.8
-      '@types/split2': 4.2.3
-      '@wdio/display-server': 10.2.0
-      '@wdio/logger': 10.2.0
-      '@wdio/repl': 10.2.0
-      '@wdio/runner': 10.2.0(bare-buffer@3.7.4)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)(tsx@4.23.17)
-      '@wdio/types': 10.2.0
+      '@wdio/display-server': 10.3.0
+      '@wdio/logger': 10.3.0
+      '@wdio/repl': 10.3.0
+      '@wdio/runner': 10.3.0(bare-buffer@3.7.4)(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)(tsx@4.23.17)
+      '@wdio/types': 10.3.0
       exit-hook: 5.1.0
-      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
-      split2: 4.2.0
-      stream-buffers: 3.0.3
+      expect-webdriverio: 8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
     transitivePeerDependencies:
       - '@wdio/electron-service'
       - '@wdio/visual-service'
@@ -6575,31 +6535,29 @@ snapshots:
       - webdriverio
       - yauzl
 
-  '@wdio/logger@10.2.0':
+  '@wdio/logger@10.3.0':
     dependencies:
       chalk: 6.0.1
       loglevel: 1.9.2
       loglevel-plugin-prefix: 0.8.4
       safe-regex2: 5.1.2
-      strip-ansi: 7.2.0
 
-  '@wdio/mocha-framework@10.2.0(supports-color@8.1.1)':
+  '@wdio/mocha-framework@10.3.0':
     dependencies:
       '@types/mocha': 10.0.10
       '@types/node': 22.20.8
-      '@wdio/logger': 10.2.0
-      '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(supports-color@8.1.1)
+      '@wdio/logger': 10.3.0
+      '@wdio/types': 10.3.0
+      '@wdio/utils': 10.3.0
       mocha: 12.0.3
     transitivePeerDependencies:
       - proxy-agent
-      - supports-color
       - yauzl
 
-  '@wdio/native-core@2.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+  '@wdio/native-core@2.0.0(@wdio/logger@10.3.0)(@wdio/types@10.3.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
     dependencies:
-      '@wdio/native-types': 3.0.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
-      '@wdio/native-utils': 3.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/native-types': 3.0.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/native-utils': 3.0.0(@wdio/logger@10.3.0)(@wdio/types@10.3.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       debug: 4.4.3(supports-color@8.1.1)
       get-port: 7.2.0
       tslib: 2.9.1
@@ -6612,16 +6570,16 @@ snapshots:
 
   '@wdio/native-spy@2.0.0': {}
 
-  '@wdio/native-types@3.0.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+  '@wdio/native-types@3.0.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
     dependencies:
       '@wdio/native-spy': 2.0.0
     optionalDependencies:
-      '@wdio/types': 10.2.0
-      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+      '@wdio/types': 10.3.0
+      webdriverio: 10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)
 
-  '@wdio/native-utils@3.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+  '@wdio/native-utils@3.0.0(@wdio/logger@10.3.0)(@wdio/types@10.3.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
     dependencies:
-      '@wdio/native-types': 3.0.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/native-types': 3.0.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       debug: 4.4.3(supports-color@8.1.1)
       esbuild: 0.28.2
       find-up-simple: 1.0.1
@@ -6629,40 +6587,40 @@ snapshots:
       smol-toml: 1.9.1
       yaml: 2.9.1
     optionalDependencies:
-      '@wdio/logger': 10.2.0
+      '@wdio/logger': 10.3.0
       tsx: 4.23.17
-      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+      webdriverio: 10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)
     transitivePeerDependencies:
       - '@wdio/types'
       - supports-color
 
-  '@wdio/protocols@10.2.0': {}
+  '@wdio/protocols@10.3.0': {}
 
-  '@wdio/repl@10.2.0':
+  '@wdio/repl@10.3.0':
     dependencies:
       '@types/node': 22.20.8
 
-  '@wdio/reporter@10.2.0':
+  '@wdio/reporter@10.3.0':
     dependencies:
       '@types/node': 22.20.8
-      '@wdio/types': 10.2.0
-      diff: 9.0.0
+      '@wdio/types': 10.3.0
+      diff: 10.0.1
       object-inspect: 1.14.0
 
-  '@wdio/runner@10.2.0(bare-buffer@3.7.4)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)(tsx@4.23.17)':
+  '@wdio/runner@10.3.0(bare-buffer@3.7.4)(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)(tsx@4.23.17)':
     dependencies:
       '@types/node': 22.20.8
-      '@wdio/config': 10.2.0(supports-color@8.1.1)
-      '@wdio/dot-reporter': 10.2.0
-      '@wdio/globals': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
-      '@wdio/logger': 10.2.0
-      '@wdio/session': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
-      '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(supports-color@8.1.1)
-      deepmerge-ts: 8.0.3
-      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
-      webdriver: 10.2.0(supports-color@8.1.1)
-      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+      '@wdio/config': 10.3.0
+      '@wdio/dot-reporter': 10.3.0
+      '@wdio/globals': 10.3.0(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/logger': 10.3.0
+      '@wdio/session': 10.3.0(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/types': 10.3.0
+      '@wdio/utils': 10.3.0
+      deepmerge-ts: 9.0.0
+      expect-webdriverio: 8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      webdriver: 10.3.0(supports-color@8.1.1)
+      webdriverio: 10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)
     transitivePeerDependencies:
       - '@wdio/electron-service'
       - '@wdio/visual-service'
@@ -6679,52 +6637,50 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  '@wdio/session@10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+  '@wdio/session@10.3.0(expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)))(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
     dependencies:
       '@types/node': 22.20.8
-      '@wdio/config': 10.2.0(supports-color@8.1.1)
-      '@wdio/display-server': 10.2.0
-      '@wdio/logger': 10.2.0
-      '@wdio/snapshot': 10.2.0(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
-      '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(supports-color@8.1.1)
+      '@wdio/config': 10.3.0
+      '@wdio/display-server': 10.3.0
+      '@wdio/logger': 10.3.0
+      '@wdio/snapshot': 10.3.0(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/types': 10.3.0
+      '@wdio/utils': 10.3.0
       acorn: 8.19.2
       get-port: 7.2.0
       image-size: 2.4.0
       picomatch: 4.0.7
       semver: 7.8.6
-      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+      webdriverio: 10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)
       yargs: 18.2.1
     optionalDependencies:
-      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      expect-webdriverio: 8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       tsx: 4.23.17
     transitivePeerDependencies:
       - proxy-agent
-      - supports-color
       - yauzl
 
-  '@wdio/snapshot@10.2.0(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+  '@wdio/snapshot@10.3.0(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
     dependencies:
-      '@wdio/utils': 10.2.0(supports-color@8.1.1)
-      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+      '@wdio/utils': 10.3.0
+      webdriverio: 10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)
     transitivePeerDependencies:
       - proxy-agent
-      - supports-color
       - yauzl
 
-  '@wdio/spec-reporter@10.2.0':
+  '@wdio/spec-reporter@10.3.0':
     dependencies:
-      '@wdio/reporter': 10.2.0
-      '@wdio/types': 10.2.0
+      '@wdio/reporter': 10.3.0
+      '@wdio/types': 10.3.0
       chalk: 6.0.1
       easy-table: 1.2.0
       pretty-ms: 10.0.0
 
-  '@wdio/tauri-plugin@2.0.0(@tauri-apps/api@2.13.0)(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+  '@wdio/tauri-plugin@2.0.0(@tauri-apps/api@2.13.0)(@wdio/logger@10.3.0)(@wdio/types@10.3.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
     dependencies:
       '@tauri-apps/api': 2.13.0
       '@wdio/native-spy': 2.0.0
-      '@wdio/native-utils': 3.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/native-utils': 3.0.0(@wdio/logger@10.3.0)(@wdio/types@10.3.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
     transitivePeerDependencies:
       - '@wdio/logger'
       - '@wdio/types'
@@ -6732,49 +6688,44 @@ snapshots:
       - tsx
       - webdriverio
 
-  '@wdio/tauri-service@2.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
+  '@wdio/tauri-service@2.0.0(@wdio/logger@10.3.0)(@wdio/types@10.3.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))':
     dependencies:
-      '@wdio/native-core': 2.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/native-core': 2.0.0(@wdio/logger@10.3.0)(@wdio/types@10.3.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       '@wdio/native-spy': 2.0.0
-      '@wdio/native-types': 3.0.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
-      '@wdio/native-utils': 3.0.0(@wdio/logger@10.2.0)(@wdio/types@10.2.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/native-types': 3.0.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
+      '@wdio/native-utils': 3.0.0(@wdio/logger@10.3.0)(@wdio/types@10.3.0)(supports-color@8.1.1)(tsx@4.23.17)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1))
       debug: 4.4.3(supports-color@8.1.1)
       get-port: 7.2.0
       tslib: 2.9.1
     optionalDependencies:
-      '@wdio/types': 10.2.0
-      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+      '@wdio/types': 10.3.0
+      webdriverio: 10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)
     transitivePeerDependencies:
       - '@wdio/logger'
       - supports-color
       - tsx
 
-  '@wdio/types@10.2.0':
+  '@wdio/types@10.3.0':
     dependencies:
       '@types/node': 22.20.8
 
-  '@wdio/utils@10.2.0(supports-color@8.1.1)':
+  '@wdio/utils@10.3.0':
     dependencies:
       '@puppeteer/browsers': 3.3.3
-      '@types/split2': 4.2.3
-      '@wdio/logger': 10.2.0
-      '@wdio/types': 10.2.0
+      '@wdio/logger': 10.3.0
+      '@wdio/types': 10.3.0
       aria-query: 5.3.2
-      decamelize: 7.0.0
-      deepmerge-ts: 8.0.3
-      edgedriver: 8.0.0(@wdio/logger@10.2.0)
+      deepmerge-ts: 9.0.0
+      edgedriver: 8.0.0(@wdio/logger@10.3.0)
       electron-to-chromium: 1.5.515
-      geckodriver: 8.0.0(@wdio/logger@10.2.0)
+      geckodriver: 8.0.0(@wdio/logger@10.3.0)
       get-port: 7.2.0
       import-meta-resolve: 4.2.0
       locate-app: 2.5.0
       mitt: 3.0.1
       safaridriver: 3.0.0
-      split2: 4.2.0
-      wait-port: 1.1.0(supports-color@8.1.1)
     transitivePeerDependencies:
       - proxy-agent
-      - supports-color
       - yauzl
 
   '@zip.js/zip.js@2.31.0': {}
@@ -6956,8 +6907,6 @@ snapshots:
 
   character-reference-invalid@2.0.1: {}
 
-  chardet@2.2.3: {}
-
   cheerio-select@2.1.0:
     dependencies:
       boolbase: 1.0.0
@@ -7018,8 +6967,6 @@ snapshots:
 
   commander@15.1.0: {}
 
-  commander@9.5.0: {}
-
   compress-commons@7.0.1:
     dependencies:
       crc-32: 1.2.2
@@ -7050,19 +6997,19 @@ snapshots:
       crc-32: 1.2.2
       readable-stream: 4.8.0
 
-  create-wdio@10.2.0(@types/node@26.6.12):
+  create-wdio@10.3.0(@types/node@26.6.12):
     dependencies:
       chalk: 6.0.1
       commander: 15.1.0
-      cross-spawn: 7.1.2
+      cross-spawn: 8.0.0
       ejs: 7.0.2
       execa: 10.2.1
       import-meta-resolve: 4.2.0
-      inquirer: 14.3.2(@types/node@26.6.12)
+      inquirer: 16.0.3(@types/node@26.6.12)
       normalize-package-data: 9.0.0
       read-package-up: 12.0.0
       semver: 7.8.6
-      type-fest: 5.10.0
+      type-fest: 6.0.3
       yargs: 18.2.1
     transitivePeerDependencies:
       - '@types/node'
@@ -7072,6 +7019,11 @@ snapshots:
       path-key: 3.1.1
       shebang-command: 2.0.0
       which: 2.0.2
+
+  cross-spawn@8.0.0:
+    dependencies:
+      path-key: 4.0.0
+      shebang-command: 2.0.0
 
   css-select@5.2.2:
     dependencies:
@@ -7104,8 +7056,6 @@ snapshots:
 
   decamelize@6.0.1: {}
 
-  decamelize@7.0.0: {}
-
   decimal.js@10.6.0: {}
 
   decode-named-character-reference@1.3.0:
@@ -7114,7 +7064,7 @@ snapshots:
 
   deep-is@0.1.4: {}
 
-  deepmerge-ts@8.0.3: {}
+  deepmerge-ts@9.0.0: {}
 
   defaults@1.0.4:
     dependencies:
@@ -7130,6 +7080,8 @@ snapshots:
   devlop@1.1.0:
     dependencies:
       dequal: 2.0.3
+
+  diff@10.0.1: {}
 
   diff@9.0.0: {}
 
@@ -7158,17 +7110,15 @@ snapshots:
       no-case: 3.0.4
       tslib: 2.9.1
 
-  dotenv@18.0.10: {}
-
   easy-table@1.2.0:
     dependencies:
       ansi-regex: 5.0.1
     optionalDependencies:
       wcwidth: 1.0.1
 
-  edgedriver@8.0.0(@wdio/logger@10.2.0):
+  edgedriver@8.0.0(@wdio/logger@10.3.0):
     dependencies:
-      '@wdio/logger': 10.2.0
+      '@wdio/logger': 10.3.0
       '@zip.js/zip.js': 2.31.0
       decamelize: 6.0.1
       undici: 8.14.1
@@ -7350,13 +7300,13 @@ snapshots:
 
   expect-type@1.4.0: {}
 
-  expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)):
+  expect-webdriverio@8.1.0(@wdio/types@10.3.0)(webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)):
     dependencies:
       '@vitest/snapshot': 5.1.2
-      '@wdio/types': 10.2.0
+      '@wdio/types': 10.3.0
       expect: 30.5.2
       jest-matcher-utils: 30.5.2
-      webdriverio: 10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1)
+      webdriverio: 10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1)
 
   expect@30.5.2:
     dependencies:
@@ -7419,9 +7369,9 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
-  geckodriver@8.0.0(@wdio/logger@10.2.0):
+  geckodriver@8.0.0(@wdio/logger@10.3.0):
     dependencies:
-      '@wdio/logger': 10.2.0
+      '@wdio/logger': 10.3.0
       '@zip.js/zip.js': 2.31.0
       decamelize: 6.0.1
       modern-tar: 0.8.7
@@ -7452,9 +7402,12 @@ snapshots:
       minipass: 7.1.3
       path-scurry: 3.0.3
 
-  graceful-fs@4.2.12: {}
+  glob@15.0.20:
+    dependencies:
+      minimatch: 11.0.31
+      path-scurry: 4.1.8
 
-  grapheme-splitter@1.0.4: {}
+  graceful-fs@4.2.12: {}
 
   has-flag@4.0.0: {}
 
@@ -7540,10 +7493,6 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  iconv-lite@0.7.4:
-    dependencies:
-      safer-buffer: 2.1.2
-
   ieee754@1.2.1: {}
 
   ignore@5.3.2: {}
@@ -7569,13 +7518,13 @@ snapshots:
 
   inline-style-parser@0.2.11: {}
 
-  inquirer@14.3.2(@types/node@26.6.12):
+  inquirer@16.0.3(@types/node@26.6.12):
     dependencies:
-      '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@26.6.12)
-      '@inquirer/prompts': 8.8.2(@types/node@26.6.12)
-      '@inquirer/type': 4.3.2(@types/node@26.6.12)
-      mute-stream: 3.0.0
+      '@inquirer/ansi': 3.0.1
+      '@inquirer/core': 14.1.0(@types/node@26.6.12)
+      '@inquirer/prompts': 10.0.3(@types/node@26.6.12)
+      '@inquirer/type': 5.1.1(@types/node@26.6.12)
+      mute-stream: 4.0.0
       run-async: 4.0.6
     optionalDependencies:
       '@types/node': 26.6.12
@@ -7795,12 +7744,6 @@ snapshots:
 
   lodash.clonedeep@4.5.0: {}
 
-  lodash.flattendeep@4.4.0: {}
-
-  lodash.pickby@4.6.0: {}
-
-  lodash.union@4.6.0: {}
-
   loglevel-plugin-prefix@0.8.4: {}
 
   loglevel@1.9.2: {}
@@ -7817,7 +7760,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1):
+  lucide-react@1.98.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -8064,6 +8007,11 @@ snapshots:
       '@isaacs/nonrecursive-glob-match': 1.1.14
       brace-expansion: 5.1.6
 
+  minimatch@11.0.31:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.14
+      brace-expansion: 5.1.6
+
   minipass@7.1.3: {}
 
   mitt@3.0.1: {}
@@ -8091,7 +8039,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  mute-stream@3.0.0: {}
+  mute-stream@4.0.0: {}
 
   nanoid@3.3.20: {}
 
@@ -8211,6 +8159,8 @@ snapshots:
     dependencies:
       lru-cache: 11.6.8
       minipass: 7.1.3
+
+  path-scurry@4.1.8: {}
 
   path-type@4.0.0: {}
 
@@ -8501,15 +8451,11 @@ snapshots:
 
   spdx-license-ids@3.0.24: {}
 
-  split2@4.2.0: {}
-
   stack-utils@2.0.6:
     dependencies:
       escape-string-regexp: 2.0.0
 
   std-env@4.3.0: {}
-
-  stream-buffers@3.0.3: {}
 
   streamx@2.28.1:
     dependencies:
@@ -8652,6 +8598,10 @@ snapshots:
   type-fest@4.41.0: {}
 
   type-fest@5.10.0:
+    dependencies:
+      tagged-tag: 1.0.0
+
+  type-fest@6.0.3:
     dependencies:
       tagged-tag: 1.0.0
 
@@ -8840,29 +8790,21 @@ snapshots:
     dependencies:
       xml-name-validator: 5.0.0
 
-  wait-port@1.1.0(supports-color@8.1.1):
-    dependencies:
-      chalk: 4.1.2
-      commander: 9.5.0
-      debug: 4.4.3(supports-color@8.1.1)
-    transitivePeerDependencies:
-      - supports-color
-
   wcwidth@1.0.1:
     dependencies:
       defaults: 1.0.4
     optional: true
 
-  webdriver@10.2.0(supports-color@8.1.1):
+  webdriver@10.3.0(supports-color@8.1.1):
     dependencies:
       '@types/node': 22.20.8
       '@types/ws': 8.18.2
-      '@wdio/config': 10.2.0(supports-color@8.1.1)
-      '@wdio/logger': 10.2.0
-      '@wdio/protocols': 10.2.0
-      '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(supports-color@8.1.1)
-      deepmerge-ts: 8.0.3
+      '@wdio/config': 10.3.0
+      '@wdio/logger': 10.3.0
+      '@wdio/protocols': 10.3.0
+      '@wdio/types': 10.3.0
+      '@wdio/utils': 10.3.0
+      deepmerge-ts: 9.0.0
       https-proxy-agent: 9.1.2(supports-color@8.1.1)
       undici: 8.14.1
       ws: 8.23.4
@@ -8874,31 +8816,29 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  webdriverio@10.2.0(bare-buffer@3.7.4)(supports-color@8.1.1):
+  webdriverio@10.3.0(bare-buffer@3.7.4)(supports-color@8.1.1):
     dependencies:
       '@types/node': 22.20.8
       '@types/sinonjs__fake-timers': 15.0.1
-      '@wdio/config': 10.2.0(supports-color@8.1.1)
-      '@wdio/logger': 10.2.0
-      '@wdio/protocols': 10.2.0
-      '@wdio/repl': 10.2.0
-      '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(supports-color@8.1.1)
+      '@wdio/config': 10.3.0
+      '@wdio/logger': 10.3.0
+      '@wdio/protocols': 10.3.0
+      '@wdio/repl': 10.3.0
+      '@wdio/types': 10.3.0
+      '@wdio/utils': 10.3.0
       archiver: 8.0.0(bare-buffer@3.7.4)
       aria-query: 5.3.2
       cheerio: 1.2.0
       css-shorthand-properties: 1.1.2
       css-value: 0.0.1
-      grapheme-splitter: 1.0.4
       htmlfy: 0.8.1
-      is-plain-obj: 4.1.0
       jszip: 3.10.2
       lodash.clonedeep: 4.5.0
       query-selector-shadow-dom: 1.0.1
       rgb2hex: 0.2.5
       serialize-error: 13.1.0
       urlpattern-polyfill: 10.1.0
-      webdriver: 10.2.0(supports-color@8.1.1)
+      webdriver: 10.3.0(supports-color@8.1.1)
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
