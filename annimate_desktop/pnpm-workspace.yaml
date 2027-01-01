@@ -117,10 +117,11 @@ audit:
 # Security floors for transitive dependencies. Remove an entry once the packages
 # under "Via" accept a fixed version themselves.
 overrides:
-  # `ignore` patterns bypass the brace expansion limit
-  # - Advisory: GHSA-qxr8-q827-836c
+  # `ignore` patterns bypass the brace expansion limit or fail to exclude
+  # children
+  # - Advisories: GHSA-qxr8-q827-836c, GHSA-ph72-6qx5-m2gq, GHSA-w4g8-mp59-hhc3
   # - Via: mocha (WebDriver tests only)
-  glob@>=13.0.0 <14.0.6: ^14.0.6
+  glob@>=13.0.0 <15.0.14: ^15.0.14
 
   # Denial of service, wrong output of `minimatch.escape()`
   # - Advisories: GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4
