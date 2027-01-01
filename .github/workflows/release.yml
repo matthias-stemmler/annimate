@@ -84,13 +84,13 @@ jobs:
 
       - name: Install cargo-about, cargo-release and parse-changelog
         if: steps.determine-version-bump.outputs.bump != 'none'
-        uses: taiki-e/install-action@fe39cc19c8f6b1bc171c48a13a5da942d7cdecbd # v2.91.13
+        uses: taiki-e/install-action@2e53f2042a857e0917426871cbe3f2a9280eba17 # v2.91.14
         with:
           tool: cargo-about@${{ env.VERSION_CARGO_ABOUT }},cargo-release@${{ env.VERSION_CARGO_RELEASE }},parse-changelog@${{ env.VERSION_PARSE_CHANGELOG }}
 
       - name: Set up mise
         if: steps.determine-version-bump.outputs.bump != 'none'
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
         with:
           working_directory: annimate_desktop
 
@@ -209,7 +209,7 @@ jobs:
         uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Set up mise
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
         with:
           working_directory: annimate_desktop
 
