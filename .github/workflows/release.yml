@@ -78,9 +78,9 @@ jobs:
         if: steps.determine-version-bump.outputs.bump != 'none'
         run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
 
-      - name: Rust cache
-        if: steps.determine-version-bump.outputs.bump != 'none'
-        uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # No Rust cache (swatinem/rust-cache) in this job:
+      # it has access to secrets,
+      # and any job running on the same branch could plant a cache for it to restore.
 
       - name: Install cargo-about, cargo-release and parse-changelog
         if: steps.determine-version-bump.outputs.bump != 'none'
@@ -92,6 +92,8 @@ jobs:
         if: steps.determine-version-bump.outputs.bump != 'none'
         uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
         with:
+          # No cache, for the same reason as there is no Rust cache
+          cache: false
           working_directory: annimate_desktop
 
       - name: Install (pnpm)
@@ -205,12 +207,15 @@ jobs:
         if: matrix.target != null
         run: rustup target add ${{ matrix.target }}
 
-      - name: Rust cache
-        uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # No Rust cache (swatinem/rust-cache) in this job:
+      # it has access to secrets,
+      # and any job running on the same branch could plant a cache for it to restore.
 
       - name: Set up mise
         uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
         with:
+          # No cache, for the same reason as there is no Rust cache
+          cache: false
           working_directory: annimate_desktop
 
       - name: Install (pnpm)
